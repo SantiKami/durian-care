@@ -75,7 +75,9 @@ nav a{font-size:15px}
 #buy{grid-column:1/-1}.two2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px}
 #tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:0 32px}.tier{border-top:3px solid var(--go);padding:12px 0 22px;display:flex;flex-direction:column}.tier h3{margin:0;font:500 18px Mitr,Tahoma,sans-serif}.tier ol{list-style:none;margin:0 0 10px;padding:0;flex:1}.tier li{align-items:flex-start}.tier li div{display:grid;gap:2px}.tier a{padding:8px 0;justify-self:start}
 #cam{position:relative;border-radius:10px;overflow:hidden;background:#000}#vid{width:100%;max-height:62vh;object-fit:cover;display:block}#guide{position:absolute;left:0;right:0;bottom:0;margin:0;padding:10px 14px;background:#000b;color:#fff;font:500 18px/1.35 Mitr,Tahoma,sans-serif}#live{position:absolute;left:10px;top:10px;background:#b3261e;color:#fff;border-radius:6px;padding:2px 9px;font-size:14px}
-#slots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:12px 0}.slot{font-size:13px;line-height:1.25;text-align:center}.slot i{display:grid;place-items:center;aspect-ratio:1;border-radius:8px;border:2px dashed currentColor;margin-bottom:4px;background-size:cover;background-position:center;font:500 18px Mitr,Tahoma,sans-serif}.slot.now i{border-style:solid;background-color:var(--bg);color:var(--ink)}.slot.wait i,.slot.ok i{border-style:solid}.slot.ok i{border-color:var(--go)}
+#slots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin:12px 0}.slot{font-size:13px;line-height:1.25;text-align:center}.slot i{display:grid;place-items:center;aspect-ratio:1;border-radius:8px;border:2px dashed currentColor;margin-bottom:4px;background-size:cover;background-position:center;font:500 18px Mitr,Tahoma,sans-serif}.slot.now i{border-style:solid;background-color:var(--bg);color:var(--ink)}.slot.wait i,.slot.ok i{border-style:solid}.slot.ok i{border-color:var(--go)}
+#verdict{scroll-margin-top:72px}#quick{background:var(--bg);color:var(--ink);border-radius:12px;padding:14px;margin:0 0 12px}#quick img{display:block;width:100%;max-height:42vh;object-fit:cover;border-radius:8px;margin-bottom:10px}#quick .sign{border:0;padding:0}#quick .seg button{min-height:56px}
+#v-ripe details{border-top:1px solid var(--line);padding:14px 0}#v-ripe summary{cursor:pointer;font:500 18px/1.6 Mitr,Tahoma,sans-serif;min-height:32px}
 /* เครื่องที่ยังไม่รู้จัก light-dark() */
 @supports not (color:light-dark(#fff,#000)){:root{--bg:#fff;--ink:#1b2a12;--mute:#56644a;--line:#d5dec6;--top:#ffd84a;--topink:#26330f;--soft:#f1f6e4;--ok:#2f6b1f;--no:#a63d12}
 @media(prefers-color-scheme:dark){:root{--bg:#10190c;--ink:#eef3dc;--mute:#a9b797;--line:#33432a;--top:#3b4a12;--topink:#fff3b8;--soft:#1a2714;--ok:#a5d97a;--no:#ffa27a}}
@@ -104,20 +106,20 @@ nav a{font-size:15px}
 <div id="v-ripe" hidden>
 <header><div class="wrap hero"><h2 style="grid-column:1/-1;margin:0">ผลนี้แก่หรือยัง</h2>
 <div><svg id="art" viewBox="0 0 360 330" role="img" aria-label="ภาพทุเรียน แสดงจุดที่ต้องตรวจ"></svg><div id="cam" hidden><video id="vid" playsinline muted autoplay></video><span id="live">กล้องเปิดอยู่</span><p id="guide" role="status"></p></div></div>
-<div aria-live="polite"><p id="verdict"></p><p id="why"></p><p id="ex" style="margin-top:8px;font-size:15px">ข้อมูลที่เห็นเป็นตัวอย่าง กด “เริ่มลูกใหม่” เพื่อตรวจของจริง</p>
-<div id="slots" role="list" aria-label="ด้านที่สแกน"></div><p id="ai" role="status"></p>
+<div aria-live="polite"><p id="verdict"></p><p id="why"></p><p id="ex" style="margin-top:8px;font-size:15px">ตัวเลขนี้เป็นตัวอย่าง กดปุ่มสแกนเพื่อเริ่มของจริง</p>
+<div id="slots" role="list" aria-label="ด้านที่สแกน"></div><p id="ai" role="status"></p><div id="quick" hidden></div>
 <div class="act"><button id="scan" class="main">สแกนรอบลูก</button><button id="snap" hidden>เก็บภาพนี้</button><button id="ask" hidden>ให้ AI อ่านต่อ</button></div></div></div></header>
 <main class="wrap"><div>
 <section><h2>พันธุ์และอายุ</h2>
 <div class="two"><div><label for="kind">พันธุ์</label><select id="kind"></select></div><div><label for="bloom">วันดอกบาน</label><input id="bloom" type="date"></div></div>
 <div id="age"></div></section>
-<section id="photo"><h2>วิธีสแกน</h2><p id="how">กด “สแกนรอบลูก” แล้วเดินรอบลูกช้า ๆ หยุดนิ่งสั้น ๆ ทีละด้าน แอปเก็บภาพเองเมื่อภาพชัด ภาพที่เก็บจะส่งให้ AI อ่านก้าน ปากปลิง หนาม และร่องพู แล้วรวมทุกด้านเป็นผลเดียว</p>
+<details id="photo"><summary>วิธีสแกน</summary><p id="how">กด “สแกนรอบลูก” แล้วเดินรอบลูกช้า ๆ หยุดนิ่งสั้น ๆ ทีละด้าน แอปเก็บภาพเองเมื่อภาพชัด ต้องมีอย่างน้อย 4 ด้าน ภาพที่เก็บจะส่งให้ AI อ่านก้าน ปากปลิง หนาม และร่องพู แล้วรวมทุกด้านเป็นผลเดียว</p>
 <p class="mute">บีบหนามกับเคาะเสียงกล้องดูไม่ได้ ต้องกดตอบเอง</p>
-<label class="file"><input id="shot" type="file" accept="image/*" multiple>เปิดกล้องสดไม่ได้ เลือกรูปหลายด้านแทน</label></section>
-<section><h2>น้ำหนักเนื้อแห้ง</h2><p class="mute">แม่นที่สุด แต่ต้องผ่าลูกตัวอย่าง ชั่งเนื้อก่อนและหลังอบแห้ง ถ้าไม่ได้ทำให้เว้นว่าง</p>
-<div class="two"><div><label for="wet">เนื้อสด (กรัม)</label><input id="wet" type="number" min="0" step="0.1" inputmode="decimal"></div><div><label for="dry">หลังอบ (กรัม)</label><input id="dry" type="number" min="0" step="0.1" inputmode="decimal"></div></div><p id="dm" role="status"></p></section>
+<label class="file"><input id="shot" type="file" accept="image/*" multiple>เปิดกล้องสดไม่ได้ เลือกรูปหลายด้านแทน</label></details>
+<details><summary>ใส่น้ำหนักเนื้อแห้ง (ไม่บังคับ)</summary><p class="mute">แม่นที่สุด แต่ต้องผ่าลูกตัวอย่าง ชั่งเนื้อก่อนและหลังอบแห้ง ถ้าไม่ได้ทำให้เว้นว่าง</p>
+<div class="two"><div><label for="wet">เนื้อสด (กรัม)</label><input id="wet" type="number" min="0" step="0.1" inputmode="decimal"></div><div><label for="dry">หลังอบ (กรัม)</label><input id="dry" type="number" min="0" step="0.1" inputmode="decimal"></div></div><p id="dm" role="status"></p></details>
 </div><div>
-<section><h2>ตรวจที่ผล</h2><div id="signs"></div></section>
+<details><summary>ดูหรือแก้จุดที่ตรวจ</summary><div id="signs"></div></details>
 <section><label for="tag">ชื่อหรือเลขลูก</label><input id="tag" maxlength="40" placeholder="เช่น ต้น 12 ลูก 3" style="margin-bottom:12px">
 <div class="act"><button id="save" class="main">บันทึกผล</button><button id="new">เริ่มลูกใหม่</button></div></section>
 <section><h2>ลูกที่ตรวจแล้ว</h2><ul id="log"></ul></section>
@@ -203,7 +205,12 @@ function art(c){
 function draw(){
  const k=KINDS[st.kind],r=judge();
  const done=shots.filter(x=>x?.st=='ok').length,some=shots.some(Boolean),live=stream||(some&&shots.some(x=>x?.st=='wait')&&!paused);
- $('verdict').textContent=live?`สแกนแล้ว ${done} จาก 6 ด้าน`:r.t;$('why').textContent=live?'เดินให้ครบรอบก่อน แล้วจะสรุปผลให้':r.w+(some&&done<6?` · สแกนแค่ ${done} จาก 6 ด้าน`:'');$('ex').hidden=!st.ex;art(live?0:r.c);
+ const left=3-Object.values(st.s).filter(Boolean).length,q=!live&&done>=MIN&&left>0?ORDER.find(i=>st.s[i]==null):null,wait=q&&r.pct==null;
+ $('verdict').textContent=live?(done<MIN?`สแกนแล้ว ${done} จาก ${MIN} ด้าน`:`สแกนแล้ว ${done} ด้าน ใช้ได้แล้ว`):wait?`ตอบอีก ${left} จุด`:r.t;
+ $('why').textContent=live?(done<MIN?`ต้องมีอย่างน้อย ${MIN} ด้าน`:'เก็บก้านกับผิวใกล้เพิ่มได้ หรือกดหยุดสแกน'):wait?'ภาพพอแล้ว ดูจากผลจริงหรือรูปแล้วกดตอบ จะออกเป็น % ให้ทันที':r.w+(some&&done<MIN?` · ภาพยังไม่พอ มี ${done} จากขั้นต่ำ ${MIN} ด้าน`:'');
+ const pic=q&&(q=='stem'||q=='pling'?shots[4]:q=='spine'||q=='groove'?shots[5]||shots[0]:null),key=q?q+left+(pic?.url.length||''):'';
+ if($('quick').dataset.key!==key){$('quick').dataset.key=key;$('quick').hidden=!q;$('quick').innerHTML=q?(pic?`<img src="${pic.url}" alt="ภาพที่สแกน">`:'')+sign(SIGNS.find(x=>x[0]==q)):''}
+ $('ex').hidden=!st.ex;$('scan').hidden=!!wait;art(live?0:r.c);
  let a='';
  if(!k.a)a='<p class="mute">ยังไม่พบแหล่งอ้างอิงจำนวนวันของพวงมณี ผลจึงดูจากลักษณะผลและเนื้อแห้งเท่านั้น</p>';
  else if(r.days==null)a=`<p class="mute">ช่วงเก็บเกี่ยว ${k.a[0]}–${k.a[1]} วันหลังดอกบาน</p>`;
@@ -218,21 +225,22 @@ function fill(){for(const i of['kind','bloom','wet','dry','tag'])$(i).value=st[i
 function list(){$('log').innerHTML=log.map((x,i)=>`<li><div><b>${esc(x.tag)}: ${esc(x.t)}</b><span class="mute">${esc(x.kind)}${x.days!=null?` อายุ ${esc(x.days)} วัน`:''} ตรวจ ${esc(x.at)}</span></div><button data-i="${i}" aria-label="ลบ ${esc(x.tag)}">ลบ</button></li>`).join('')||'<li class="mute">ยังไม่มีลูกที่บันทึกไว้</li>'}
 
 $('kind').innerHTML=Object.entries(KINDS).map(([i,k])=>`<option value="${i}">${k.n}</option>`).join('');
-$('signs').innerHTML=SIGNS.map(([k,n,d,y,x])=>`<div class="sign" role="group" aria-label="${n}"><b>${n}</b><span class="mute">${d}</span><div class="seg"><button data-k="${k}" data-v="1">${y}</button><button data-k="${k}" data-v="0">ไม่แน่ใจ</button><button data-k="${k}" data-v="-1">${x}</button></div></div>`).join('');
-$('signs').onclick=e=>{const b=e.target.closest('button');if(b){st.s[b.dataset.k]=+b.dataset.v;draw()}};
+const sign=([k,n,d,y,x])=>`<div class="sign" role="group" aria-label="${n}"><b>${n}</b><span class="mute">${d}</span><div class="seg"><button data-k="${k}" data-v="1">${y}</button><button data-k="${k}" data-v="0">ไม่แน่ใจ</button><button data-k="${k}" data-v="-1">${x}</button></div></div>`;
+$('signs').innerHTML=SIGNS.map(sign).join('');
+$('signs').onclick=$('quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.s[b.dataset.k]=+b.dataset.v;draw();if(e.currentTarget.id=='quick')$('verdict').scrollIntoView({block:'start'})};
 for(const i of['kind','bloom','wet','dry','tag'])$(i).addEventListener('input',()=>{st[i]=$(i).value;draw()});
 /* สแกนรอบลูก: กล้องสดเลือกภาพที่นิ่งและชัดเอง ส่งให้ AI ทีละภาพ แล้วรวมคะแนนทุกด้าน */
 const VIEW=[['ด้านหน้า','เล็งให้เห็นทั้งลูก','one side of the whole fruit'],['ด้านขวา','เดินไปทางขวาราว 1 ใน 4 รอบ','another side of the whole fruit'],['ด้านหลัง','เดินต่อไปด้านหลัง','the back side of the whole fruit'],['ด้านซ้าย','เดินต่ออีก 1 ใน 4 รอบ','the remaining side of the whole fruit'],['ก้าน','เข้าใกล้ก้าน ให้เห็นรอยต่อปากปลิง','close-up of the stem and its abscission joint; not usable if the stem is not visible'],['ผิวใกล้','เข้าใกล้ผิว ให้เห็นปลายหนามและร่องพู','close-up of spine tips and the seam between lobes']];
 const APP=!!window.DurianApp;
-if(APP)$('how').textContent='กด “สแกนรอบลูก” แล้วเดินรอบลูกช้า ๆ หยุดนิ่งสั้น ๆ ทีละด้าน AI ในเครื่องช่วยเช็กว่าเป็นผลทุเรียน แล้วเก็บภาพให้ จากนั้นดูรูปแล้วกดตอบใน “ตรวจที่ผล” AI ตัวนี้ดูความแก่จากภาพไม่ได้ ภาพไม่ถูกส่งออกจากเครื่อง';
-const EYE=['stem','pling','spine','groove'],MAX=14;
+if(APP)$('how').textContent='เดินรอบลูกให้ได้ 4 ภาพ แล้วกดตอบ 3 จุดจากผลจริง แอปจะบอกเป็น % AI ในเครื่องเช็กแค่ว่าเป็นผลทุเรียน ยังดูความแก่จากภาพไม่ได้ ภาพไม่ถูกส่งออกจากเครื่อง';
+const EYE=['stem','pling','spine','groove'],MAX=14,MIN=4,N=APP?MIN:VIEW.length,ORDER=['groove','spine','stem','pling','spring','knock'];   // MIN = ภาพขั้นต่ำ ที่เหลือไม่บังคับ
 let sample=null,shots=[],stream=null,timer=0,turn=0,busy=false,calls=0,paused=false,opening=false;
-const nextSlot=()=>{for(let i=0;i<6;i++)if(!shots[i])return i;return-1};
+const nextSlot=()=>{for(let i=0;i<N;i++)if(!shots[i])return i;return-1};
 function slots(){const n=nextSlot();draw();
- $('slots').innerHTML=VIEW.map(([v],i)=>{const x=shots[i];return`<div role="listitem" class="slot ${x?x.st:i==n&&stream?'now':''}"><i ${x?`style="background-image:url(${x.url})"`:''}>${x?'':i+1}</i>${v}${x?`<br>${x.st=='wait'?'รออ่าน':'ได้แล้ว'}`:''}</div>`}).join('');
- $('scan').textContent=stream?'หยุดสแกน':shots.some(Boolean)?(n<0?'สแกนลูกนี้ใหม่':'สแกนต่อ'):'สแกนรอบลูก';$('snap').hidden=!stream;$('ask').hidden=!(sample&&paused&&shots.some(x=>x?.st=='wait'))}
+ $('slots').innerHTML=VIEW.slice(0,N).map(([v],i)=>{const x=shots[i];return`<div role="listitem" class="slot ${x?x.st:i==n&&stream?'now':''}"><i ${x?`style="background-image:url(${x.url})"`:''}>${x?'':i+1}</i>${v}${x?`<br>${x.st=='wait'?'รออ่าน':'ได้แล้ว'}`:i>=MIN?'<br>ไม่บังคับ':''}</div>`}).join('');
+ $('scan').textContent=stream?'หยุดสแกน':shots.some(Boolean)?(n<0?'สแกนลูกถัดไป':n>=MIN?'เก็บภาพเพิ่ม (ไม่บังคับ)':'สแกนต่อ'):'สแกนรอบลูก';$('snap').hidden=!stream;$('ask').hidden=!(sample&&paused&&shots.some(x=>x?.st=='wait'))}
 function merge(){for(const k of EYE){let sum=0,seen=0;shots.forEach((x,i)=>{const v=x?.a?.[k];if(v===1||v===-1){seen++;sum+=v*((i==4&&(k=='stem'||k=='pling'))||(i==5&&(k=='spine'||k=='groove'))?2:1)}});if(seen)st.s[k]=Math.sign(sum);else delete st.s[k]}draw()}
-function closing(){const got=EYE.filter(k=>st.s[k]).length;$('ai').textContent=!sample&&APP?'เก็บครบ 6 ด้านแล้ว ดูรูปแล้วกดตอบด้านล่าง':!sample?'เก็บครบ 6 ด้านแล้ว แต่ AI ใช้ได้เมื่อเปิดแอปนี้ใน Claude ดูรูปแล้วกดตอบเองด้านล่าง':`ครบ 6 ด้าน AI อ่านได้ ${got} จาก 4 จุด บีบหนามกับเคาะเสียงแล้วกดตอบด้านล่างด้วย`}
+function closing(){const got=EYE.filter(k=>st.s[k]).length,n=shots.filter(Boolean).length;if(!sample&&!$('quick').hidden)$('verdict').scrollIntoView({block:'start'});$('ai').textContent=!sample&&APP?`เก็บได้ ${n} ภาพแล้ว`:!sample?`เก็บได้ ${n} ภาพแล้ว แต่ AI ใช้ได้เมื่อเปิดแอปนี้ใน Claude`:`ครบ 6 ด้าน AI อ่านได้ ${got} จาก 4 จุด บีบหนามกับเคาะเสียงแล้วกดตอบด้านล่างด้วย`}
 async function pump(){
  if(busy||paused||!sample)return;const i=shots.findIndex(x=>x?.st=='wait');
  if(i<0){if(nextSlot()<0){stop();closing()}return}
@@ -254,7 +262,7 @@ if(APP)(async()=>{try{
 }catch(e){isDurian=null;console.warn('no on-device AI',e)}})();
 async function put(src,w,h){const i=nextSlot();if(i<0)return;const my=turn,q=Math.min(1,1024/Math.max(w,h)),c=document.createElement('canvas');c.width=w*q;c.height=h*q;c.getContext('2d').drawImage(src,0,0,c.width,c.height);
  const x=shots[i]={st:'wait',url:c.toDataURL('image/jpeg',.6)};x.blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));if(my!=turn||shots[i]!=x)return;
- if(!sample)x.st='ok';if(nextSlot()<0&&(!sample||paused)){stop();if(!sample)closing()}slots();pump()}
+ if(!sample)x.st='ok';const n=nextSlot();if(n<0&&(!sample||paused)||n==MIN&&!sample){stop();if(!sample)closing()}slots();pump()}
 const tiny=document.createElement('canvas');tiny.width=64;tiny.height=64;const tx=tiny.getContext('2d',{willReadFrequently:true});
 let prev,last,peak,still,at;
 const gap2=(a,b)=>{let d=0;for(let i=0;i<a.length;i++)d+=Math.abs(a[i]-b[i]);return d/a.length};
@@ -269,10 +277,9 @@ function look(){const v=$('vid');if(!stream||!v.videoWidth)return;const i=nextSl
  if(sh<3||sh<peak*.6){still=0;return say('ภาพยังไม่ชัด ถือให้นิ่ง')}
  say('ดีแล้ว ค้างไว้');if(++still>3&&Date.now()-at>1500)grab(true)}
 let checking=false;
-/* เก็บเอง: ผ่าน AI ก่อน ยกเว้นภาพก้านระยะใกล้ที่ยังไม่ได้ทดสอบ ส่วนปุ่ม “เก็บภาพนี้” เก็บเสมอ */
+/* เก็บเอง: ผ่าน AI ก่อน ส่วนปุ่ม “เก็บภาพนี้” เก็บเสมอ */
 async function grab(auto){const v=$('vid');if(!v.videoWidth||checking)return;
- if(auto===true&&nextSlot()==4)$('ai').textContent=`เก็บ${VIEW[4][0]}แล้ว`;
- if(auto===true&&isDurian&&nextSlot()!=4){checking=true;let p=1;try{p=await isDurian(v,v.videoWidth,v.videoHeight)}catch{}finally{checking=false}
+ if(auto===true&&isDurian){checking=true;let p=1;try{p=await isDurian(v,v.videoWidth,v.videoHeight)}catch{}finally{checking=false}
   if(!stream||!v.videoWidth)return;if(p<.5){still=0;at=Date.now();$('ai').textContent='ยังไม่เห็นผลทุเรียน เล็งให้ลูกอยู่กลางภาพ ถ้าใช่ทุเรียนแล้ว กด “เก็บภาพนี้”';return}$('ai').textContent=`เห็นผลทุเรียนแล้ว เก็บ${VIEW[nextSlot()][0]}`}
  last=prev;still=0;at=Date.now();navigator.vibrate?.(40);put(v,v.videoWidth,v.videoHeight)}
 function stop(){clearInterval(timer);stream?.getTracks().forEach(t=>t.stop());stream=null;$('vid').srcObject=null;$('cam').hidden=true;$('art').style.display='';slots()}
@@ -280,7 +287,7 @@ function fresh(){turn++;shots=[];busy=paused=false;calls=0;last=null;$('ai').tex
 $('scan').onclick=async()=>{
  if(stream)return stop();if(opening)return;
  if(st.ex){st={...blank(),kind:st.kind};fill()}
- if(nextSlot()<0){fresh();merge()}
+ if(nextSlot()<0){st={...blank(),kind:st.kind,bloom:st.bloom};fresh();slots();fill()}
  opening=true;const my=turn;
  try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:960}}});
   if(my!=turn||$('v-ripe').hidden||document.hidden){s.getTracks().forEach(t=>t.stop());return}
