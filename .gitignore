@@ -1,0 +1,5 @@
+.claude/
+android/out/
+*.p12
+*.jks
+password.txt
