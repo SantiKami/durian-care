@@ -49,9 +49,9 @@ public class MainActivity extends Activity {
         Uri u = r.getUrl();
         if (!HOST.equals(u.getHost())) return null;
         String p = u.getPath() == null ? "" : u.getPath().substring(1), ext = p.substring(p.lastIndexOf('.') + 1);
-        String type = ext.equals("ttf") ? "font/ttf" : MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext);
+        String type = ext.equals("ttf") ? "font/ttf" : ext.equals("mjs") ? "text/javascript" : ext.equals("wasm") ? "application/wasm" : MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext);
         try {
-          return new WebResourceResponse(type == null ? "application/octet-stream" : type, "utf-8", getAssets().open(p));
+          return new WebResourceResponse(type == null ? "application/octet-stream" : type, ext.matches("html|css|mjs") ? "utf-8" : null, getAssets().open(p));
         } catch (IOException e) {
           return new WebResourceResponse("text/plain", "utf-8", 404, "Not found", null, new ByteArrayInputStream(new byte[0]));
         }
@@ -119,9 +119,6 @@ public class MainActivity extends Activity {
   final class Bridge {
     @JavascriptInterface public String version() { return updater.version(); }
     @JavascriptInterface public void update() { runOnUiThread(() -> updater.check(true)); }
-    /** The user's own Claude API key. Kept in this app's private storage and left out of backups (res/xml). */
-    @JavascriptInterface public String key() { return getSharedPreferences("ai", MODE_PRIVATE).getString("key", ""); }
-    @JavascriptInterface public void setKey(String k) { getSharedPreferences("ai", MODE_PRIVATE).edit().putString("key", k).commit(); }
     @JavascriptInterface public void copy(String t) {
       runOnUiThread(() -> getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("list", t)));
     }

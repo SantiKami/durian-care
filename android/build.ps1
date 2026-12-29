@@ -14,7 +14,7 @@ $html = Get-Content "$here\..\durian\index.html" -Raw
 $page = $html -replace '<link rel="stylesheet" href="https://fonts\.googleapis[^>]*>', '<link rel="stylesheet" href="fonts.css">'
 if ($page -eq $html) { throw 'font link not found' }
 [IO.File]::WriteAllText("$w\assets\index.html", $page)
-Copy-Item "$here\fonts\*" "$w\assets"  # flat on purpose: aapt2 on Windows writes sub-folders with a backslash
+Copy-Item "$here\fonts\*", "$here\ai\*" "$w\assets"  # flat on purpose: aapt2 on Windows writes sub-folders with a backslash
 [IO.File]::WriteAllText("$w\gen\th\durian\care\Config.java", "package th.durian.care;`nfinal class Config { static final String REPO = `"$Repo`"; }`n")
 
 & "$bt\aapt2.exe" compile --dir "$here\res" -o "$w\res.zip"

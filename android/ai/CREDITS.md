@@ -1,0 +1,149 @@
+# ที่มาของ AI ในเครื่อง
+
+`durian.onnx` ตอบอย่างเดียวว่าในภาพมีผลทุเรียนหรือไม่ ไม่ได้ดูความแก่
+
+- โครงข่ายตั้งต้น: [microsoft/resnet-18](https://huggingface.co/microsoft/resnet-18) Apache-2.0 ปรับชั้นสุดท้ายและย่อเป็น int8
+- ตัวรัน: [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) 1.31.1 MIT (`ONNXRUNTIME-LICENSE.txt`)
+- ภาพทุเรียน: Mesa-Satina และคณะ (2026) [Multi-Modal Sensor Data for Durian Fruit Maturity Classification and Ripeness Assessment](https://doi.org/10.5281/zenodo.18603796) CC BY 4.0 ตัดเฉพาะผลแล้ววางบนฉากอื่น
+- ภาพใบ: Thanh และคณะ (2025) [A Durian Leaf Image Dataset of Common Diseases in Vietnam](https://doi.org/10.17632/pxzvksbwnj.4) CC BY 4.0
+- ภาพทั่วไป: Lorem Picsum (Unsplash License) และภาพจาก Openverse ตามรายการด้านล่าง
+
+## ภาพจาก Openverse
+
+- [Musang King durian](https://www.flickr.com/photos/80335855@N00/1298527252) โดย irrational_cat, CC BY-SA 2.0
+- [Pomelo + durian - Top Supermarket, Kad Suan Kaew](https://www.flickr.com/photos/10559879@N00/3455791370) โดย avlxyz, CC BY-SA 2.0
+- [Durian - King of Fruits](https://www.flickr.com/photos/25902645@N08/4835066590) โดย Hafiz Issadeen, CC BY 2.0
+- [Kem (Ice Cream) in Saigon, Vietnam. I went for the 'Syrup' flavored ice cream, brian went ](https://www.flickr.com/photos/12955651@N07/4167464089) โดย dane brian, CC BY-SA 2.0
+- [Durians on Tree](https://www.flickr.com/photos/33488462@N04/3670599553) โดย Zaqqy J., CC BY 2.0
+- [Durian](https://www.flickr.com/photos/24789614@N08/2672831417) โดย Amani Hasan, CC BY 2.0
+- [Mei's durian](https://www.flickr.com/photos/10559879@N00/1039434050) โดย avlxyz, CC BY-SA 2.0
+- [Durian](https://www.flickr.com/photos/63669472@N00/156240565) โดย eekim, CC BY 2.0
+- [El Durian](https://www.flickr.com/photos/8510225@N07/3893333008) โดย John Loo, CC BY 2.0
+- [durian](https://www.flickr.com/photos/51035566865@N01/912235) โดย preetamrai, CC BY 2.0
+- [Durian. Durio zibethinus. Fleurs, fruits et feuillages choisis de l'ille de Java -peints d](https://www.flickr.com/photos/97123293@N07/15158600127) โดย Swallowtail Garden Seeds, PDM 1.0
+- [榴莲酥饼 Durian Custard Puff - Marigold Restaurant, Sydney](https://www.flickr.com/photos/10559879@N00/3730895987) โดย avlxyz, CC BY-SA 2.0
+- [Durian - The King of Fruits](https://www.flickr.com/photos/25902645@N08/3778464388) โดย Hafiz Issadeen, CC BY 2.0
+- [Durian, Changi](https://www.flickr.com/photos/64607715@N05/38717017064) โดย Rod Waddington, CC BY-SA 2.0
+- [Durian Burung Express - KBK6000](https://www.flickr.com/photos/9688724@N03/2637822783) โดย bkyh9098, CC BY 2.0
+- [Durian](https://www.flickr.com/photos/64607715@N05/32521012098) โดย Rod Waddington, CC BY-SA 2.0
+- [Durian](https://www.flickr.com/photos/63669472@N00/156240560) โดย eekim, CC BY 2.0
+- [Durian](https://www.flickr.com/photos/35415767@N00/3581770358) โดย avatarr8 (old), CC BY 2.0
+- [Coconut Durian Bun - Vietnamese Bakery, Richmond](https://www.flickr.com/photos/10559879@N00/2144874361) โดย avlxyz, CC BY-SA 2.0
+- [Durian](https://www.flickr.com/photos/7776449@N06/8474913106) โดย elPadawan, CC BY-SA 2.0
+- [Ah, Durian- love it or hate it, it's inseparable from SE Asia!](https://www.flickr.com/photos/77742560@N06/6975038890) โดย shankar s., CC BY 2.0
+- [mangosteens-&-durians](https://www.flickr.com/photos/38577038@N02/3607386033) โดย Bob Richmond, CC BY 2.0
+- [Durian Factory](https://www.flickr.com/photos/19349404@N00/1385689684) โดย goosmurf, CC BY 2.0
+- [Takeaway - Taro, Green Tea, Durian, Red Bean, Black Sesame - Passionflower Ice Cream AUD14](https://www.flickr.com/photos/10559879@N00/3730655474) โดย avlxyz, CC BY-SA 2.0
+- [Durian products in the Durian city](https://www.flickr.com/photos/77742560@N06/9105980956) โดย shankar s., CC BY 2.0
+- ['No durians' sign in Singapore MRT station](https://www.flickr.com/photos/49021451@N00/5063704941) โดย Andrea Schaffer, CC BY 2.0
+- [Durian Handling | Sibu Street.1](https://www.flickr.com/photos/40642065@N06/16186412909) โดย Johnragai-Moment Catcher, CC BY 2.0
+- [Durian flesh](https://www.flickr.com/photos/22289307@N00/622107851) โดย zircon3035, CC BY 2.0
+- [Mei's durian flowers](https://www.flickr.com/photos/10559879@N00/1038579655) โดย avlxyz, CC BY-SA 2.0
+- [Durian Tree](https://www.flickr.com/photos/24789614@N08/2610829704) โดย Amani Hasan, CC BY 2.0
+- [durian candy](https://www.flickr.com/photos/75001512@N00/276629091) โดย Joelk75, CC BY 2.0
+- [Mei's durian flower buds](https://www.flickr.com/photos/10559879@N00/1039429498) โดย avlxyz, CC BY-SA 2.0
+- [durian](https://www.flickr.com/photos/44124414060@N01/2658091295) โดย Mai Le, CC BY 2.0
+- [Durian Fruit](https://www.flickr.com/photos/64607715@N05/33327346278) โดย Rod Waddington, CC BY-SA 2.0
+- [Alpha eating Musang King Durian - Jalan Sultan, Kuala Lumpur](https://www.flickr.com/photos/10559879@N00/3397323769) โดย avlxyz, CC BY-SA 2.0
+- [Durian Ice lolly](https://www.flickr.com/photos/10559879@N00/462701259) โดย avlxyz, CC BY-SA 2.0
+- [Durian](https://www.flickr.com/photos/63669472@N00/156244102) โดย eekim, CC BY 2.0
+- [Durian](https://www.flickr.com/photos/41942551@N02/8425934020) โดย SodanieChea, CC BY 2.0
+- [Durians - Durio zibethinus](https://www.flickr.com/photos/94837166@N00/14991302310) โดย fra-NCIS, CC BY 2.0
+- [Durian](https://www.flickr.com/photos/48889088479@N01/3148727165) โดย pandemia, CC BY 2.0
+- [Durian](https://www.flickr.com/photos/19349404@N00/1190443724) โดย goosmurf, CC BY 2.0
+- [Singapore Durian](https://www.flickr.com/photos/33037982@N04/4115752736) โดย wallygrom, CC BY-SA 2.0
+- [Durian Ice Cream](https://www.flickr.com/photos/44124483743@N01/15471240144) โดย brownpau, CC BY 2.0
+- [Durian smoothie](https://www.flickr.com/photos/25834786@N03/3625317051) โดย secretlondon123, CC BY-SA 2.0
+- [Durian ice-cream stand KLIA](https://www.flickr.com/photos/77742560@N06/9103423357) โดย shankar s., CC BY 2.0
+- [Durian Moon Cake](https://www.flickr.com/photos/54063325@N07/8046408476) โดย Ruocaled, CC BY 2.0
+- [durian and dream date](https://www.flickr.com/photos/51035566865@N01/3613340) โดย preetamrai, CC BY 2.0
+- [Durian](https://www.flickr.com/photos/69241160@N00/2289685270) โดย WhitA, CC BY 2.0
+- [Durian](https://www.flickr.com/photos/63669472@N00/156240562) โดย eekim, CC BY 2.0
+- [Durian ice-cream stand KLIA](https://www.flickr.com/photos/77742560@N06/9107529129) โดย shankar s., CC BY 2.0
+- [rotten durian](https://www.flickr.com/photos/8282676@N04/557495589) โดย Glass and Mirror, CC BY 2.0
+- [Coconut Cookies - Durian Flaour Wing Cheong Groceries](https://www.flickr.com/photos/10559879@N00/2477699283) โดย avlxyz, CC BY-SA 2.0
+- [Malin smiles next to a stall selling durian and jackfruit](https://www.flickr.com/photos/77742560@N06/14265697989) โดย shankar s., CC BY 2.0
+- [Durian](https://www.flickr.com/photos/49503031667@N01/11046832) โดย Tym, CC BY-SA 2.0
+- [Durian Burung Express - KBK6000](https://www.flickr.com/photos/9688724@N03/2637823057) โดย bkyh9098, CC BY 2.0
+- [Durian](https://www.flickr.com/photos/24701860@N05/4631791564) โดย rakugo, CC BY 2.0
+- [K-L durian stand](https://www.flickr.com/photos/8047702@N07/5707874779) โดย j.o.h.n. walker, CC BY 2.0
+- [No durians](https://www.flickr.com/photos/18378655@N00/560915253) โดย James Cridland, CC BY 2.0
+- [Durian Twins](https://www.flickr.com/photos/29695407@N00/3643735010) โดย Easa Shamih (iZZo) | P.h.o.t.o.g.r.a.p.h.y, CC BY 2.0
+- [Durian fruits](https://www.flickr.com/photos/89926270@N00/5731129787) โดย Ellen Munro, CC BY 2.0
+- [Buying Durian Melons](https://www.flickr.com/photos/70671301@N03/6508226773) โดย Jay Phagan, CC BY 2.0
+- [Durian](https://www.flickr.com/photos/22289307@N00/622107777) โดย zircon3035, CC BY 2.0
+- [durians](https://www.flickr.com/photos/11388848@N07/2292077514) โดย momovieman, CC BY 2.0
+- [Durian Distribution Centre](https://www.flickr.com/photos/19349404@N00/1190241630) โดย goosmurf, CC BY 2.0
+- [Durian!](https://www.flickr.com/photos/41894169422@N01/2473210430) โดย skyfaller, CC BY-SA 2.0
+- [durian magsaysay park davao](https://www.flickr.com/photos/8449858@N06/3286666210) โดย burgermac, CC BY 2.0
+- [Ma and durian](https://www.flickr.com/photos/19349404@N00/1182932902) โดย goosmurf, CC BY 2.0
+- [Durians - Durio zibethinus](https://www.flickr.com/photos/94837166@N00/15154926956) โดย fra-NCIS, CC BY-SA 2.0
+- [Durian Mount Fuji!, Singapore](https://www.flickr.com/photos/37996580417@N01/40015081) โดย gruntzooki, CC BY-SA 2.0
+- [Singapore Durian](https://www.flickr.com/photos/33037982@N04/4115750080) โดย wallygrom, CC BY-SA 2.0
+- [Durian](https://www.flickr.com/photos/49714642@N08/8012352204) โดย jorge.cancela, CC BY 2.0
+- [Mural - Even look-alike Mona Lisa cannot resist the durian](https://www.flickr.com/photos/171425013@N02/48129110888) โดย GeorgeTan#2...INACTIVE NOW, PDM 1.0
+- [Durian Stall](https://www.flickr.com/photos/93993914@N00/4281980056) โดย tallkev, CC BY 2.0
+- [Durians - Durio zibethinus](https://www.flickr.com/photos/94837166@N00/14991381488) โดย fra-NCIS, CC BY 2.0
+- [Durian sapling](https://www.flickr.com/photos/19349404@N00/8619904798) โดย goosmurf, CC BY 2.0
+- [Durian](https://www.flickr.com/photos/32746416@N04/6099464604) โดย ZoeShuttleworth, CC BY 2.0
+- [Fresh Durian in the Durian city](https://www.flickr.com/photos/77742560@N06/9103755557) โดย shankar s., CC BY 2.0
+- [Durian](https://www.flickr.com/photos/11191108@N04/1063225962) โดย Fruitnet.com, CC BY 2.0
+- [Durians - Durio zibethinus](https://www.flickr.com/photos/94837166@N00/15174929391) โดย fra-NCIS, CC BY 2.0
+- [Durian Biscuit - Asian Snack Shop, Village Arcade](https://www.flickr.com/photos/10559879@N00/400455839) โดย avlxyz, CC BY-SA 2.0
+- [Durians at Safeway Box Hill Central AUD2.98 per kg](https://www.flickr.com/photos/10559879@N00/2656386191) โดย avlxyz, CC BY-SA 2.0
+- [Thai Mon Thong Durian and tamarind - Market outside Chiang Mai](https://www.flickr.com/photos/10559879@N00/3507327944) โดย avlxyz, CC BY-SA 2.0
+- [durian transport](https://www.flickr.com/photos/71284893@N00/2736064726) โดย boo_licious, CC BY 2.0
+- [Durian Wafers](https://www.flickr.com/photos/16603203@N00/2367592667) โดย kapital, CC BY-SA 2.0
+- [Durian!](https://www.flickr.com/photos/46635911@N00/8303720179) โดย jonolist, CC BY-SA 2.0
+- [Durian](https://www.flickr.com/photos/87232391@N00/9150143869) โดย Charles Haynes, CC BY-SA 2.0
+- [Durian Burung double decker bus - Puduraya Bus Station](https://www.flickr.com/photos/10559879@N00/4589883707) โดย avlxyz, CC BY-SA 2.0
+- [Durian White Coffee- loved it!](https://www.flickr.com/photos/77742560@N06/11968448406) โดย shankar s., CC BY 2.0
+- [Young durian at Ngovheng Food Productions (Kampot, Cambodia 2012)](https://www.flickr.com/photos/21160385@N02/6659926165) โดย paularps, CC BY 2.0
+- [da durian](https://www.flickr.com/photos/31751386@N00/4342552) โดย aWee, CC BY 2.0
+- [Durian massager, Changi airport, Singapore](https://www.flickr.com/photos/37996580417@N01/11067630566) โดย gruntzooki, CC BY-SA 2.0
+- [Durian hanging](https://www.flickr.com/photos/19349404@N00/1189315753) โดย goosmurf, CC BY 2.0
+- [S'Mart Durian Fair](https://www.flickr.com/photos/99287245@N00/190539796) โดย Todd Huffman, CC BY-SA 2.0
+- [Durian Bun - BreadTop](https://www.flickr.com/photos/10559879@N00/524247843) โดย avlxyz, CC BY-SA 2.0
+- [Two varieties of Durian](https://www.flickr.com/photos/19349404@N00/1190267865) โดย goosmurf, CC BY 2.0
+- [Durian - the smelliest fruit but is King to the people of South East Asia](https://www.flickr.com/photos/171425013@N02/48129081626) โดย GeorgeTan#2...INACTIVE NOW, PDM 1.0
+- [Durian sapling](https://www.flickr.com/photos/19349404@N00/8619911334) โดย goosmurf, CC BY 2.0
+- [Mmmm- durian!](https://www.flickr.com/photos/77742560@N06/7904723210) โดย shankar s., CC BY 2.0
+- [Durians - Durio zibethinus](https://www.flickr.com/photos/94837166@N00/15177949555) โดย fra-NCIS, CC BY-SA 2.0
+- [durian truffle2](https://www.flickr.com/photos/81860168@N07/7744642990) โดย Crave Malay Mail, CC BY 2.0
+- [Durian arms](https://www.flickr.com/photos/19349404@N00/1190137262) โดย goosmurf, CC BY 2.0
+- [Germinating Durian Seeds](https://www.flickr.com/photos/19349404@N00/1182110131) โดย goosmurf, CC BY 2.0
+- [D99, D123, D175 - Durians, SS2](https://www.flickr.com/photos/10559879@N00/4581272868) โดย avlxyz, CC BY-SA 2.0
+- [Durians - Durio zibethinus](https://www.flickr.com/photos/94837166@N00/14991280930) โดย fra-NCIS, CC BY 2.0
+- [Durian ice-cream stand KLIA](https://www.flickr.com/photos/77742560@N06/9109734454) โดย shankar s., CC BY 2.0
+- [Jacquier / Jackfruit](https://www.flickr.com/photos/11234074@N05/10141617146) โดย Philippe Vieux-Jeanton, CC0 1.0
+- [JACKFRUIT](https://www.flickr.com/photos/60417477@N00/3683752446) โดย whologwhy, CC BY 2.0
+- [Jackfruit](https://www.flickr.com/photos/44148352@N00/5913009873) โดย jpockele, CC BY 2.0
+- [Jackfruit Seeds](https://www.flickr.com/photos/81622431@N00/7904645354) โดย badlyricpolice, CC BY 2.0
+- [Jackfruit](https://www.flickr.com/photos/10393601@N08/3054175936) โดย Rennett Stowe, CC BY 2.0
+- [Jackfruit!](https://www.flickr.com/photos/11191108@N04/1063217422) โดย Fruitnet.com, CC BY 2.0
+- [Jackfruit](https://www.flickr.com/photos/51314820@N00/53248657) โดย Henrique Vicente, CC0 1.0
+- [Jackfruits in a tree](https://www.flickr.com/photos/51314820@N00/53248652) โดย Henrique Vicente, CC0 1.0
+- [jackfruit](https://www.flickr.com/photos/44124401641@N01/4602887715) โดย istolethetv, CC BY 2.0
+- [Jackfruit](https://www.flickr.com/photos/62295966@N07/5791151895) โดย Plant pests and diseases, CC0 1.0
+- [Jackfruit](https://www.flickr.com/photos/33143388@N04/8361230632) โดย NH53, CC BY 2.0
+- [Jackfruits](https://www.flickr.com/photos/18456139@N00/981985009) โดย C|-|ANDRA, CC BY 2.0
+- [Jackfruit](https://www.flickr.com/photos/33873281@N04/8648058171) โดย Asif*Khan, CC BY-SA 2.0
+- [Jackfruit](https://www.flickr.com/photos/33873281@N04/8648057973) โดย Asif*Khan, CC BY-SA 2.0
+- [Fruit market stall in Cairo](https://www.flickr.com/photos/16953270@N00/2715600222) โดย dungodung, CC BY-SA 2.0
+- [Persimmons at Hong Kong fruit market stall](https://www.flickr.com/photos/26752267@N00/16007894212) โดย martinhoward, CC BY 2.0
+- [PPK Fruit Market Stall - PuertoKar - there's always room for watermelon at the fruit stand](https://www.flickr.com/photos/70285332@N00/27496375753) โดย ▓▒░ TORLEY ░▒▓, CC BY-SA 2.0
+- [Fruit market stalls](https://www.flickr.com/photos/29377306@N04/9157869558) โดย nickodoherty, CC BY 2.0
+- [Fruit store](https://www.flickr.com/photos/63095109@N00/418840561) โดย wiennat, CC BY-SA 2.0
+- [Fruit](https://www.flickr.com/photos/25771400@N06/5077220310) โดย LCBGlenn, CC BY 2.0
+- [Fruits Of Darkness](https://www.flickr.com/photos/30674396@N00/309325947) โดย tarotastic, CC BY 2.0
+- [Mysore - Fruit vendor](https://www.flickr.com/photos/51338981@N03/17306765722) โดย Chris Fynn, CC BY 2.0
+- [Farmers' Market](https://www.flickr.com/photos/93178668@N00/511046019) โดย NatalieMaynor, CC BY 2.0
+- [Farmers' Market](https://www.flickr.com/photos/93178668@N00/2539111053) โดย NatalieMaynor, CC BY 2.0
+- [Fruits and prices on Madeira](https://www.flickr.com/photos/89941121@N04/8889157300) โดย Eardex.com, CC BY 2.0
+- [Market](https://www.flickr.com/photos/22419112@N08/2305498557) โดย -Marlith-, CC BY 2.0
+- [fruit](https://www.flickr.com/photos/7912605@N08/2394178900) โดย theseanster93, CC BY-SA 2.0
+- [Au marché de la Boqueria à Barcelone](https://www.flickr.com/photos/95103456@N03/10294074675) โดย anne arnould, CC BY-SA 2.0
+- [Farmers' Market](https://www.flickr.com/photos/93178668@N00/530316492) โดย NatalieMaynor, CC BY 2.0
+- [Pike Place Market Vendor](https://www.flickr.com/photos/60356356@N00/8645044716) โดย Scooter Lowrimore, CC BY 2.0
+- [Dallas Farmers Market 2](https://www.flickr.com/photos/17160935@N03/5932294914) โดย awsheffield, CC BY 2.0
+- [Muslim Market, Xi'an, China](https://www.flickr.com/photos/61533954@N00/12266702743) โดย Dimitry B, CC BY 2.0
