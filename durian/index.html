@@ -2,7 +2,7 @@
 <html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ดูแลสวนทุเรียน</title>
-<meta name="claude:search" content="แอปดูแลสวนทุเรียน บอกปุ๋ยและน้ำตามช่วงของต้น ค้นโรคและแมลงจากอาการ ดูตัวยาแยกตามโรค เลือกยาทำเป็นชุดเอง และพักกลุ่มยาที่ใช้รอบก่อน ทำรายการซื้อแล้วค้นต่อใน Shopee หรือ Lazada และประเมินว่าผลแก่พร้อมตัดหรือยัง ภาพวาดต้นและผล โทนเขียวเหลือง Durian orchard care app.">
+<meta name="claude:search" content="แอปดูแลสวนทุเรียน บอกปุ๋ยและน้ำตามช่วงของต้น ค้นโรคและแมลงจากอาการ ดูตัวยาแยกตามโรค เลือกยาทำเป็นชุดเอง และพักกลุ่มยาที่ใช้รอบก่อน ทำประวัติการซื้อแล้วค้นต่อใน Shopee หรือ Lazada และประเมินว่าผลแก่พร้อมตัดหรือยัง ภาพวาดต้นและผล โทนเขียวเหลือง Durian orchard care app.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10190c);--ink:light-dark(#1b2a12,#eef3dc);--mute:light-dark(#56644a,#a9b797);--line:light-dark(#d5dec6,#33432a);--top:light-dark(#ffd84a,#3b4a12);--topink:light-dark(#26330f,#fff3b8);--go:#2f6b1f;--soft:light-dark(#f1f6e4,#1a2714)}
@@ -49,7 +49,6 @@ footer{background:var(--soft)}
 nav{position:sticky;top:0;z-index:5;background:var(--go);color:#fff;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 nav a{color:#fff;text-decoration:none;text-align:center;padding:13px 4px;font:500 16px Mitr,"Leelawadee UI",Tahoma,sans-serif}
 nav a[aria-current]{background:#ffd84a;color:#26330f}
-#count:not(:empty){background:#c2410c;color:#fff;border-radius:10px;padding:0 7px;margin-left:5px;font-size:14px}
 .t{font:500 clamp(30px,6vw,46px)/1.15 Mitr,"Leelawadee UI",Tahoma,sans-serif;margin:0}
 #tree{width:100%;max-height:300px;display:block}
 .chips{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1;margin-top:6px}.chips button{padding:6px 14px;color:var(--ink);background:var(--bg)}
@@ -57,10 +56,11 @@ nav a[aria-current]{background:#ffd84a;color:#26330f}
 #liters{font:500 26px/1.3 Mitr,Tahoma,sans-serif;margin:0 0 4px}
 h3{font-size:16px;margin:14px 0 4px}.dot{list-style:disc;padding-left:22px}.dot li{display:list-item;border:0;padding:2px 0}
 details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;min-height:44px;list-style:none}summary::-webkit-details-marker{display:none}summary b{display:block;font:500 20px Mitr,Tahoma,sans-serif}
-.drug{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:4px}.drug .act{margin-top:6px}.tag{color:var(--mute);font-size:15px}
-.good{color:light-dark(#2f6b1f,#a5d97a)}.bad{color:light-dark(#a63d12,#ffa27a);font-weight:600}.done b{text-decoration:line-through}
+.good{color:light-dark(#2f6b1f,#a5d97a)}.bad{color:light-dark(#a63d12,#ffa27a);font-weight:600}
 button:disabled{opacity:.6;cursor:default}
-.shop{flex:1 1 140px;min-height:46px;display:grid;place-items:center;border-radius:10px;background:#c2410c;color:#fff;text-decoration:none;font:500 16px Mitr,Tahoma,sans-serif}.shop.lz{background:#1d2c7a}
+.box{background:var(--soft);border-radius:10px;padding:8px 8px 10px 14px;margin:0 0 10px}.box header{all:unset;display:flex;align-items:center;justify-content:space-between;gap:10px}.box header button{border:0;background:none;color:var(--mute);min-height:44px;padding:0 10px}
+.its{display:flex;flex-wrap:wrap;gap:6px 8px}.its span{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding-left:12px}.its button{border:0;background:none;min-width:44px;min-height:44px;padding:0;color:var(--mute);font-size:20px}
+.addf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;max-width:440px}
 #toast{position:fixed;left:16px;right:16px;top:64px;margin:auto;max-width:440px;background:#1b2a12;color:#fff;border-radius:10px;padding:12px 16px;z-index:9}
 .warn{background:var(--soft);padding:12px 14px;border-radius:10px}
 .act{margin-top:8px}
@@ -71,7 +71,7 @@ button:disabled{opacity:.6;cursor:default}
 .pickb>i{width:24px;height:24px;border:2px solid var(--mute);border-radius:50%;margin-top:1px}.row.on{background:var(--soft)}.row.on .pickb>i{background:var(--go);border-color:var(--go);box-shadow:inset 0 0 0 4px var(--soft)}
 .nm{display:grid;gap:0;line-height:1.35}.nm strong{color:var(--ink);font-weight:600}.nm b,.pr b{font-size:17px}.pr{display:grid;text-align:right;white-space:nowrap}.was{color:light-dark(#8a4b00,#ffc46b);font-size:15px}
 .pickb:disabled{opacity:1;color:var(--mute);cursor:default}.row.off b{font-weight:400}.row.off .pickb>i{border-style:dashed}
-.lit{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:2px 12px;align-items:center;margin:0 0 6px}.lit label{margin:0}.lit .mute{grid-column:1/-1}.hl{display:block}
+.lit{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:2px 12px;align-items:center;margin:0 0 6px}.lit label{margin:0}.lit .mute{grid-column:1/-1}
 #bar{position:sticky;bottom:0;display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--bg);border-top:2px solid var(--go);padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:4}#sum b{display:block;font:500 20px Mitr,Tahoma,sans-serif}#sum span{color:var(--mute);font-size:15px}#bar button{min-width:130px}
 .grp{scroll-margin-top:56px}nav a{font-size:15px}.two2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px}
 @media(min-width:900px){#dlist{columns:2;column-gap:40px}.grp{break-inside:avoid}}
@@ -83,7 +83,7 @@ button:disabled{opacity:.6;cursor:default}
 @media(prefers-color-scheme:dark){:root{--bg:#10190c;--ink:#eef3dc;--mute:#a9b797;--line:#33432a;--top:#3b4a12;--topink:#fff3b8;--soft:#1a2714;--ok:#a5d97a;--no:#ffa27a}}
 .good{color:var(--ok)}.bad{color:var(--no)}}
 </style></head><body>
-<nav aria-label="หน้า"><a href="#care">ช่วงนี้</a><a href="#pests">โรค</a><a href="#drugs">ยา</a><a href="#shop">ซื้อ<span id="count"></span></a><a href="#ripe">ผลแก่</a></nav>
+<nav aria-label="หน้า"><a href="#care">ช่วงนี้</a><a href="#pests">โรค</a><a href="#drugs">ยา</a><a href="#shop">ซื้อ</a><a href="#ripe">ผลแก่</a></nav>
 <div id="v-care"><header><div class="wrap hero"><h1>ดูแลสวนทุเรียน</h1><svg id="tree" viewBox="0 30 360 270" role="img" aria-label="ภาพต้นทุเรียนตามช่วงที่เลือก"></svg>
 <div><p class="t" id="stname"></p><p id="stwhy" style="margin:8px 0"></p></div><div id="stages" class="chips" role="group" aria-label="ช่วงของต้น"></div></div></header>
 <main class="wrap"><div><section><h2>น้ำ</h2><p id="liters"></p><p id="water"></p>
@@ -97,14 +97,13 @@ button:disabled{opacity:.6;cursor:default}
 <p id="bloomwarn" class="warn bad" hidden>ตอนนี้ดอกบาน งดพ่นยาก่อน รอให้ดอกโรยแล้วค่อยพ่น</p>
 <div class="lit"><label for="liters2">น้ำยาทั้งหมดของชุดนี้ (ลิตร)</label><input id="liters2" type="number" min="20" step="100" inputmode="numeric"><span class="mute">2,400 = พ่น 3 ครั้ง ครั้งละ 4 ถัง ถังละ 200 ลิตร</span></div>
 <button id="undo" hidden>ยกเลิกชุดที่เพิ่งทำ</button>
+<div id="shopsite"></div>
 <div id="dlist"></div>
 <p class="warn">พ่นช่วงดอกตูม ก่อนดอกบานราว 1 สัปดาห์ และงดวันที่ดอกบาน ตัวที่ไม่มีข้อความเรื่องผึ้งคือยังไม่พบข้อมูล ป้าย “ยาอันตราย (PAN)” คือมีสารอยู่ใน<a href="https://www.pan-uk.org/site/wp-content/uploads/PAN_HHP_List_2024.pdf">บัญชียาอันตรายสูงของ PAN</a> ซึ่งไม่ใช่รายการห้ามใช้ของไทย ผสมชนิดผงและเกล็ดก่อน แล้วค่อยเติมชนิดน้ำ ลองผสมในขวดใสก่อน ถ้าตกตะกอนหรือจับก้อนอย่าพ่น ยังไม่พบผลทดสอบที่ผสมครบทั้งชุดในถังเดียว จึงควรลองกับกิ่งเดียวก่อน</p>
-<p class="mute">ราคาโดยประมาณ ณ 29 ธ.ค. 2569 จากร้าน KLANGYAKASET และผลค้นหาบนเว็บ ดูราคาจริงที่ร้านอีกครั้ง</p>
-<details><summary>ประวัติชุดที่เคยเลือก</summary><ul id="hist"></ul></details>
+<p class="mute">ราคาโดยประมาณ ณ 29 ธ.ค. 2569 จากร้าน KLANGYAKASET และผลค้นหาบนเว็บ ดูราคาจริงที่ร้านอีกครั้ง ก่อนกดซื้อดูว่าฉลากมีเลขทะเบียนวัตถุอันตราย ชื่อสารและเปอร์เซ็นต์ตรงกับรายการ และให้ใช้กับทุเรียนได้</p>
 <div id="bar" hidden><div id="sum"></div><button id="take" class="main">ทำเป็นชุด</button></div></main></div>
-<div id="v-shop" hidden><main class="wrap"><div><h2 class="t">รายการซื้อ</h2><p style="margin:10px 0 0">ซื้อจากเว็บเดียวทั้งรายการ ยาที่เอาออกก่อนซื้อจะกลับไปเลือกได้ในหน้ายา</p><div id="shopsite"></div><div id="total" style="margin-top:10px"></div><div id="basket" style="margin-top:10px"></div><div class="act"><button id="copy">คัดลอกรายการ</button></div></div>
-<div><section><h2>เพิ่มของ</h2><p><a href="#drugs">เลือกยาตามโรคหรือแมลง</a></p><label for="pick">ปุ๋ย</label><select id="pick"></select><div class="act"><button id="padd" class="main">เพิ่มปุ๋ยในรายการซื้อ</button></div></section>
-<p class="warn">ก่อนกดซื้อ ดูเลขทะเบียนวัตถุอันตรายบนฉลาก ชื่อสารสำคัญกับเปอร์เซ็นต์ให้ตรงกับรายการ และดูว่าฉลากให้ใช้กับทุเรียนได้</p></div></main></div>
+<div id="v-shop" hidden><main class="wrap" style="display:block"><h2 class="t">ประวัติการซื้อ</h2><p class="mute" style="margin:6px 0 10px">กดชื่อเพื่อเปิดร้าน กด × เพื่อเอาออกแล้วกลับไปเลือกใหม่ได้</p><div id="hist"></div>
+<label for="pick">บันทึกซื้อปุ๋ย</label><div class="addf"><select id="pick"></select><button id="padd">เพิ่ม</button></div></main></div>
 <div id="toast" role="status" hidden></div>
 <div id="v-ripe" hidden>
 <header><div class="wrap hero"><h2 style="grid-column:1/-1;margin:0">ผลนี้แก่หรือยัง</h2>
@@ -349,7 +348,7 @@ const CAT={
  sap:{n:'เพลี้ย จั๊กจั่น',t:'เพลี้ยไก่แจ้ เพลี้ยจักจั่นฝอย',d:['flo','pym','bup']},
  mite:{n:'ไรแดง',t:'ไรแดงแอฟริกัน',d:['sul','pro','kun','fen','dan','obe','spi','fbt']},
  worm:{n:'หนอน',t:'หนอนเจาะผล',d:['rid','luf','chl']}};
-const BEE=['','เบากับผึ้ง','พ่นก่อนดอกบานเท่านั้น'],PDATE='29 ธ.ค. 2569';
+const BEE=['','เบากับผึ้ง','พ่นก่อนดอกบานเท่านั้น'];
 const PESTS=[
  {n:'รากเน่าโคนเน่า',a:'phy',c:'โรค ไฟทอป',s:'ใบปลายกิ่งซีด ไม่เป็นมัน เหี่ยวลู่แล้วเหลืองร่วง มีคราบน้ำหรือหยดสีน้ำตาลแดงบนเปลือก ถากแล้วเนื้อไม้เป็นสีน้ำตาล',d:['ระบายน้ำ อย่าให้ขังโคนต้น','ถากเปลือกส่วนที่เป็นโรคออกก่อนทาแผล ทาซ้ำทุก 7 วันจนแผลแห้ง','ล้างเครื่องมือก่อนใช้กับต้นอื่น']},
  {n:'กิ่งแห้ง',a:'fus',c:'โรค ฟิวซาเรียม',s:'ใบปลายกิ่งเหลืองและร่วง กิ่งแห้งเป็นช่วง มีเชื้อราสีขาวเป็นหย่อมบนกิ่ง มักสับสนกับโคนเน่า',d:['ตัดกิ่งเป็นโรคไปทำลายนอกแปลง','ถ้าไม่แน่ใจว่าเป็นฟิวซาเรียมหรือไฟทอปธอรา ให้ส่งตัวอย่างตรวจก่อน เพราะใช้ยาคนละชุด']},
@@ -368,11 +367,10 @@ let g={bloom:'',stage:1,dia:6,evap:4,...load('durian-garden',{})};
 /* rounds = ชุดที่เคยเลือก [{r,at,p:{โรค:ยา}}] เก่าไปใหม่, sel = ที่กำลังเลือกอยู่ {โรค:ยา} */
 const clean=p=>Object.fromEntries(Object.entries(p||{}).filter(([c,id])=>CAT[c]?.d.includes(id)));
 let rounds=load('durian-rounds',[]).map(x=>({...x,p:clean(x.p)})).filter(x=>Object.keys(x.p).length),sel=clean(load('durian-sel',{}));
-let shop=load('durian-shop',[]).filter(x=>DRUG[x.id]||FERT.includes(x.id)),liters=load('durian-liters',2400);
-/* รายการที่รุ่นก่อนรวมจำนวนไว้ยังชี้ชุดเก่า ให้ชี้ชุดล่าสุดที่มียาตัวนั้น */
-for(const x of shop)if(!x.done&&rounds.some(y=>y.r==x.r))x.r=rounds.findLast(y=>Object.values(y.p).includes(x.id))?.r??x.r;
+/* shop = ปุ๋ยที่ซื้อ [{id,at}] ส่วนยาอยู่ใน rounds ที่เดียว */
+let shop=load('durian-shop',[]).filter(x=>FERT.includes(x.id)),liters=load('durian-liters',2400);
 let site=load('durian-site','lz')=='sp'?'sp':'lz';
-const name=id=>DRUG[id]?.n||'ปุ๋ย '+id,iname=x=>DRUG[x.id]?`${name(x.id)} ${DRUG[x.id].q}`:name(x.id);
+const name=id=>DRUG[id]?.n||'ปุ๋ย '+id;
 const baht=n=>'฿'+n.toLocaleString('th-TH',{maximumFractionDigits:0}),num=n=>n.toLocaleString('th-TH');
 const find=n=>site=='sp'?`https://shopee.co.th/search?keyword=${encodeURIComponent(n)}`:`https://www.lazada.co.th/catalog/?q=${encodeURIComponent(n)}`;
 const url=id=>{const o=DRUG[id];return!o?find(name(id)):site=='lz'&&o.i?`https://www.lazada.co.th/products/pdp-i${o.i}.html`:find(site=='lz'&&o.s||`${o.n} ${o.c}`)};
@@ -413,7 +411,7 @@ function care(){
  const area=Math.PI*(g.dia/2)**2,lit=p=>Math.round(area*g.evap*p/100);
  $('liters').textContent=!s.water?'รดตามฝน':s.water[1]==0?'งดน้ำ':(+g.dia>0&&+g.evap>0)?(s.water[0]==s.water[1]?`ประมาณ ${lit(s.water[0])}`:`${lit(s.water[0])}–${lit(s.water[1])}`)+' ลิตรต่อต้นต่อวัน':'ใส่ขนาดทรงพุ่มก่อน';
  $('fert').textContent=s.f;
- $('fbuy').innerHTML=(s.buy||[]).map(f=>`<button data-add="${f}">${shop.some(x=>x.id==f)?'อยู่ในรายการซื้อแล้ว':'เพิ่ม '+f+' ในรายการซื้อ'}</button>`).join('');
+ $('fbuy').innerHTML=(s.buy||[]).map(f=>`<button data-add="${f}">${today(f)?'บันทึกซื้อวันนี้แล้ว':'บันทึกซื้อปุ๋ย '+f}</button>`).join('');
  $('todo').innerHTML=s.d.map(x=>`<li>${x}</li>`).join('');
  tree(i)}
 let open=0;
@@ -433,27 +431,22 @@ function drugs(){
  $('bar').hidden=!l.length;
  $('sum').innerHTML=`<b>${l.length} ตัว ${total(l)?baht(total(l)):''}</b><span>${non?`ยังไม่รวม ${non} ตัวที่ไม่มีราคา`:'ยังไม่รวมค่าส่ง'}${one?' บางตัวคิดแค่ 1 ขวด':''}</span>`;
  $('undo').hidden=!(rounds.length&&rounds.at(-1).at==iso(new Date()))}
-/* ทำเป็นชุด = ลงประวัติและใส่รายการซื้อในครั้งเดียว */
-function take(){const l=ids(),r=Date.now();if(!l.length)return;
- rounds.push({r,at:iso(new Date()),p:{...sel}});
- for(const id of l){const o=shop.find(x=>x.id==id&&!x.done);if(o){o.was={n:o.n,r:o.r,was:o.was};o.n=qty(id);o.r=r}else shop.push({id,n:qty(id),r})}
- sel={};say(`ทำชุดแล้ว ${l.length} ตัว อยู่ในหน้าซื้อ รอบหน้ากลุ่มยาพวกนี้จะพัก`);all()}
-function undo(){const x=rounds.pop();if(!x)return;shop=shop.flatMap(y=>y.r!=x.r||y.done?[y]:y.was?[{id:y.id,...y.was}]:[]);sel=x.p;say('ยกเลิกชุดล่าสุดแล้ว');all()}
-/* เอาออกก่อนซื้อ = ไม่ได้ใช้ยาตัวนั้น จึงลบออกจากประวัติชุดนั้นด้วย ส่วนตัวที่ซื้อแล้วยังนับพักกลุ่มตามเดิม */
-function drop(i){const[x]=shop.splice(i,1),y=!x.done&&rounds.find(y=>y.r==x.r);
- if(y){for(const c in y.p)if(y.p[c]==x.id)delete y.p[c];rounds=rounds.filter(z=>Object.keys(z.p).length)}
- say(y?`เอา ${name(x.id)} ออกแล้ว กลับไปเลือกในหน้ายาได้`:x.done&&DRUG[x.id]?`เอา ${name(x.id)} ออกแล้ว ยังนับว่าใช้ไปเพราะซื้อแล้ว`:`เอา ${name(x.id)} ออกแล้ว`);all()}
+function take(){const l=ids();if(!l.length)return;
+ rounds.push({r:Date.now(),at:iso(new Date()),p:{...sel}});
+ sel={};say(`บันทึกแล้ว ${l.length} ตัว ดูได้ในหน้าซื้อ รอบหน้ากลุ่มยาพวกนี้จะพัก`);all()}
+function undo(){const x=rounds.pop();if(!x)return;sel=x.p;say('ยกเลิกชุดล่าสุดแล้ว');all()}
+/* เอายาออกจากครั้งนั้น = ไม่ได้ใช้ จึงกลับไปเลือกได้ */
+function drop(i,id){const p=rounds[i].p;for(const c in p)if(p[c]==id)delete p[c];
+ if(!Object.keys(p).length)rounds.splice(i,1);say(`เอา ${name(id)} ออกแล้ว กลับไปเลือกในหน้ายาได้`);all()}
 function store(){
- const lz=site=='lz',left=shop.filter(x=>!x.done),pr=left.filter(x=>price(x.id)!=null);
  $('shopsite').innerHTML=siteSeg();
- $('total').innerHTML=!left.length?'':pr.length?`<p class="t">${baht(total(pr))}</p><p class="mute">รวม ${pr.length} รายการที่มีราคา ณ ${PDATE}${pr.length<left.length?` อีก ${left.length-pr.length} รายการยังไม่มีราคา`:''} ยังไม่รวมค่าส่ง</p>`:lz?'':'<p class="mute">ยังไม่มีราคา Shopee ในแอป ปุ่มด้านล่างจะเปิดหน้าค้นหาให้</p>';
- $('basket').innerHTML=shop.map((x,i)=>{const p=price(x.id);return`<div class="drug ${x.done?'done':''}"><b>${esc(iname(x))}${x.n>1?` × ${+x.n}`:''}</b><span class="tag">${DRUG[x.id]?DRUG[x.id].c+' ':''}${esc(grp(x.id))}</span><div class="act"><a class="shop ${lz?'lz':''}" href="${url(x.id)}" target="_blank" rel="noopener">${lz&&DRUG[x.id]?.i?'เปิดใน Lazada':'ค้นใน '+SITE()}${p!=null?' '+baht(p*(x.n||1)):''}</a></div><div class="act"><button data-done="${i}">${x.done?'ยังไม่ได้ซื้อ':'ซื้อแล้ว'}</button><button data-del="${i}">เอาออก</button></div></div>`}).join('')||'<p>ยังไม่มีของในรายการ เริ่มจากหน้ายา แล้วกดทำเป็นชุด</p>';
- $('count').textContent=left.length||'';
- $('hist').innerHTML=rounds.map((x,i)=>[x,i]).reverse().map(([x,i])=>`<li><div><b>รอบที่ ${i+1} · ${esc(th(x.at))}</b>${Object.entries(x.p).map(([c,id])=>`<span class="hl">${CAT[c].n}: ${name(id)} <span class="mute">${grp(id)}</span></span>`).join('')}</div><button data-rm="${i}" aria-label="ลบรอบที่ ${i+1}">ลบ</button></li>`).join('')||'<li class="mute">ยังไม่มีประวัติ</li>'}
+ const it=(id,k)=>`<span><a href="${url(id)}" target="_blank" rel="noopener">${name(id)}</a><button data-${k} aria-label="เอา ${name(id)} ออก">×</button></span>`;
+ $('hist').innerHTML=(rounds.map((x,i)=>`<section class="box"><header><b>ครั้งที่ ${i+1} · ${esc(th(x.at))}</b><button data-rm="${i}" aria-label="ลบครั้งที่ ${i+1}">ลบ</button></header><div class="its">${[...new Set(Object.values(x.p))].map(id=>it(id,`del="${i}:${id}"`)).join('')}</div></section>`).reverse().join('')||'<p>ยังไม่มีประวัติ เลือกยาแล้วกดทำเป็นชุด</p>')
+  +shop.map((x,i)=>`<section class="box"><header><b>ซื้อปุ๋ย${x.at?' · '+esc(th(x.at)):''}</b></header><div class="its">${it(x.id,`fdel="${i}"`)}</div></section>`).reverse().join('')}
 function all(){keep('durian-garden',g);keep('durian-site',site);keep('durian-shop',shop);care();pests();drugs();store();keep('durian-rounds',rounds);keep('durian-sel',sel);keep('durian-liters',liters)}
 $('pick').innerHTML=FERT.map(i=>`<option value="${i}">ปุ๋ย ${i}</option>`).join('');
 let tm;const say=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,3500)};
-const add=id=>{if(!shop.some(x=>x.id==id)){shop.push({id});say(`เพิ่ม ${name(id)} ในรายการซื้อแล้ว`)}all()};
+const today=id=>shop.some(x=>x.id==id&&x.at==iso(new Date())),add=id=>{if(!today(id))shop.push({id,at:iso(new Date())});say(`บันทึก ${name(id)} ในหน้าซื้อแล้ว`);all()};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.pick){const[c,id]=d.pick.split(':');if(sel[c]==id)delete sel[c];else sel[c]=id;const y=scrollY;all();scrollTo(0,y);document.querySelector(`[data-pick="${d.pick}"]`)?.focus({preventScroll:true})}
  else if(d.cat){location.hash='drugs';setTimeout(()=>$('d-'+d.cat).scrollIntoView(),60)}
@@ -461,8 +454,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(b.id=='take')take();
  else if(b.id=='undo')undo();
  else if(d.add)add(d.add);
- else if(d.done!=null){shop[+d.done].done=!shop[+d.done].done;all()}
- else if(d.del!=null)drop(+d.del);
+ else if(d.del!=null){const[i,id]=d.del.split(':');drop(+i,id)}
+ else if(d.fdel!=null){shop.splice(+d.fdel,1);all()}
  else if(d.rm!=null){rounds.splice(+d.rm,1);all()}});
 $('stages').onclick=e=>{const b=e.target.closest('button');if(b){g.stage=+b.dataset.i;if(g.bloom){g.bloom='';$('gbloom').value='';say('ล้างวันดอกบานแล้ว ใช้ช่วงที่เลือกเอง')}all()}};
 $('plist').addEventListener('toggle',e=>{const i=+e.target.dataset.p;if(e.target.open)open=i;else if(open==i)open=-1},true);
@@ -470,7 +463,6 @@ $('q').oninput=pests;
 for(const[id,k]of[['gbloom','bloom'],['dia','dia'],['evap','evap']]){$(id).value=g[k];$(id).addEventListener('input',()=>{g[k]=$(id).value;keep('durian-garden',g);care()})}
 $('liters2').value=liters;$('liters2').oninput=e=>{const v=+e.target.value;if(v>0){liters=Math.min(v,99999);keep('durian-liters',liters);drugs()}};
 $('padd').onclick=()=>add($('pick').value);
-$('copy').onclick=async()=>{const t=shop.filter(x=>!x.done).map(x=>'- '+iname(x)+(x.n>1?' × '+x.n:'')+(price(x.id)!=null?' '+baht(price(x.id)*(x.n||1)):'')+(DRUG[x.id]?' '+url(x.id):'')).join('\n');if(!t)return say('ไม่มีของที่ต้องซื้อ');if(window.DurianApp){DurianApp.copy(t);return say('คัดลอกรายการแล้ว')}try{await navigator.clipboard.writeText(t);say('คัดลอกรายการแล้ว')}catch{say('คัดลอกไม่ได้ในหน้านี้')}};
 const VIEWS=['care','pests','drugs','shop','ripe'];
 const route=()=>{const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'care';for(const x of VIEWS)$('v-'+x).hidden=x!=v;document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
 addEventListener('hashchange',route);all();route();
