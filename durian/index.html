@@ -102,7 +102,7 @@ button:disabled{opacity:.6;cursor:default}
 <p class="mute">ราคาโดยประมาณ ณ 29 ธ.ค. 2569 จากร้าน KLANGYAKASET และผลค้นหาบนเว็บ ดูราคาจริงที่ร้านอีกครั้ง</p>
 <details><summary>ประวัติชุดที่เคยเลือก</summary><ul id="hist"></ul></details>
 <div id="bar" hidden><div id="sum"></div><button id="take" class="main">ทำเป็นชุด</button></div></main></div>
-<div id="v-shop" hidden><main class="wrap"><div><h2 class="t">รายการซื้อ</h2><p style="margin:10px 0 0">ซื้อจากเว็บเดียวทั้งรายการ</p><div id="shopsite"></div><div id="total" style="margin-top:10px"></div><div id="basket" style="margin-top:10px"></div><div class="act"><button id="copy">คัดลอกรายการ</button></div></div>
+<div id="v-shop" hidden><main class="wrap"><div><h2 class="t">รายการซื้อ</h2><p style="margin:10px 0 0">ซื้อจากเว็บเดียวทั้งรายการ ยาที่เอาออกก่อนซื้อจะกลับไปเลือกได้ในหน้ายา</p><div id="shopsite"></div><div id="total" style="margin-top:10px"></div><div id="basket" style="margin-top:10px"></div><div class="act"><button id="copy">คัดลอกรายการ</button></div></div>
 <div><section><h2>เพิ่มของ</h2><p><a href="#drugs">เลือกยาตามโรคหรือแมลง</a></p><label for="pick">ปุ๋ย</label><select id="pick"></select><div class="act"><button id="padd" class="main">เพิ่มปุ๋ยในรายการซื้อ</button></div></section>
 <p class="warn">ก่อนกดซื้อ ดูเลขทะเบียนวัตถุอันตรายบนฉลาก ชื่อสารสำคัญกับเปอร์เซ็นต์ให้ตรงกับรายการ และดูว่าฉลากให้ใช้กับทุเรียนได้</p></div></main></div>
 <div id="toast" role="status" hidden></div>
@@ -370,6 +370,8 @@ let g={bloom:'',stage:1,dia:6,evap:4,...load('durian-garden',{})};
 const clean=p=>Object.fromEntries(Object.entries(p||{}).filter(([c,id])=>CAT[c]?.d.includes(id)));
 let rounds=load('durian-rounds',[]).map(x=>({...x,p:clean(x.p)})).filter(x=>Object.keys(x.p).length),sel=clean(load('durian-sel',{}));
 let shop=load('durian-shop',[]).filter(x=>DRUG[x.id]||FERT.includes(x.id)),liters=load('durian-liters',2400);
+/* รายการที่รุ่นก่อนรวมจำนวนไว้ยังชี้ชุดเก่า ให้ชี้ชุดล่าสุดที่มียาตัวนั้น */
+for(const x of shop)if(!x.done&&rounds.some(y=>y.r==x.r))x.r=rounds.findLast(y=>Object.values(y.p).includes(x.id))?.r??x.r;
 let site=load('durian-site','lz')=='sp'?'sp':'lz';
 const name=id=>DRUG[id]?.n||'ปุ๋ย '+id,iname=x=>DRUG[x.id]?`${name(x.id)} ${DRUG[x.id].q}`:name(x.id);
 const baht=n=>'฿'+n.toLocaleString('th-TH',{maximumFractionDigits:0}),num=n=>n.toLocaleString('th-TH');
@@ -434,9 +436,13 @@ function drugs(){
 /* ทำเป็นชุด = ลงประวัติและใส่รายการซื้อในครั้งเดียว */
 function take(){const l=ids(),r=Date.now();if(!l.length)return;
  rounds.push({r,at:iso(new Date()),p:{...sel}});
- for(const id of l){const o=shop.find(x=>x.id==id&&!x.done);if(o)o.n=qty(id);else shop.push({id,n:qty(id),r})}
+ for(const id of l){const o=shop.find(x=>x.id==id&&!x.done);if(o){o.was={n:o.n,r:o.r,was:o.was};o.n=qty(id);o.r=r}else shop.push({id,n:qty(id),r})}
  sel={};say(`ทำชุดแล้ว ${l.length} ตัว อยู่ในหน้าซื้อ รอบหน้ากลุ่มยาพวกนี้จะพัก`);all()}
-function undo(){const x=rounds.pop();if(!x)return;shop=shop.filter(y=>y.r!=x.r||y.done);sel=x.p;say('ยกเลิกชุดล่าสุดแล้ว');all()}
+function undo(){const x=rounds.pop();if(!x)return;shop=shop.flatMap(y=>y.r!=x.r||y.done?[y]:y.was?[{id:y.id,...y.was}]:[]);sel=x.p;say('ยกเลิกชุดล่าสุดแล้ว');all()}
+/* เอาออกก่อนซื้อ = ไม่ได้ใช้ยาตัวนั้น จึงลบออกจากประวัติชุดนั้นด้วย ส่วนตัวที่ซื้อแล้วยังนับพักกลุ่มตามเดิม */
+function drop(i){const[x]=shop.splice(i,1),y=!x.done&&rounds.find(y=>y.r==x.r);
+ if(y){for(const c in y.p)if(y.p[c]==x.id)delete y.p[c];rounds=rounds.filter(z=>Object.keys(z.p).length)}
+ say(y?`เอา ${name(x.id)} ออกแล้ว กลับไปเลือกในหน้ายาได้`:x.done&&DRUG[x.id]?`เอา ${name(x.id)} ออกแล้ว ยังนับว่าใช้ไปเพราะซื้อแล้ว`:`เอา ${name(x.id)} ออกแล้ว`);all()}
 function store(){
  const lz=site=='lz',left=shop.filter(x=>!x.done),pr=left.filter(x=>price(x.id)!=null);
  $('shopsite').innerHTML=siteSeg();
@@ -456,7 +462,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(b.id=='undo')undo();
  else if(d.add)add(d.add);
  else if(d.done!=null){shop[+d.done].done=!shop[+d.done].done;all()}
- else if(d.del!=null){shop.splice(+d.del,1);all()}
+ else if(d.del!=null)drop(+d.del);
  else if(d.rm!=null){rounds.splice(+d.rm,1);all()}});
 $('stages').onclick=e=>{const b=e.target.closest('button');if(b){g.stage=+b.dataset.i;if(g.bloom){g.bloom='';$('gbloom').value='';say('ล้างวันดอกบานแล้ว ใช้ช่วงที่เลือกเอง')}all()}};
 $('plist').addEventListener('toggle',e=>{const i=+e.target.dataset.p;if(e.target.open)open=i;else if(open==i)open=-1},true);
