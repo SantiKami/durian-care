@@ -381,7 +381,8 @@ const SITE=()=>site=='sp'?'Shopee':'Lazada',siteSeg=()=>`<div class="seg two2" r
 const grp=id=>DRUG[id]?'กลุ่ม '+DRUG[id].g.join(' + '):'ปุ๋ย',price=id=>site=='lz'?DRUG[id]?.p??null:null;
 /* จำนวนที่ต้องซื้อ คิดจากอัตราต่ำสุดบนรายการ */
 const qty=id=>{const o=DRUG[id];return o.r&&o.a?Math.max(1,Math.ceil(liters/20*o.r[0]/o.a)):1};
-const share=(a,b)=>DRUG[a].g.some(x=>x[0]!='M'&&DRUG[b].g.includes(x));
+/* เลขกลุ่มยาเชื้อรา (FRAC) กับยาแมลง (IRAC) คนละระบบ เลขตรงกันไม่ถือว่ากลุ่มซ้ำ */
+const share=(a,b)=>DRUG[a].k==DRUG[b].k&&DRUG[a].g.some(x=>x[0]!='M'&&DRUG[b].g.includes(x));
 const last=c=>rounds.findLast(x=>x.p[c])?.p[c];
 /* ตัวที่ใช้รอบก่อนกับโรคนี้ และตัวกลุ่มเดียวกัน ต้องพักหนึ่งรอบ */
 const rest=(id,c)=>{const u=last(c);return!u?'':u==id?'ใช้รอบก่อน รอบนี้พัก':share(id,u)?`กลุ่มเดียวกับ${name(u)}ที่ใช้รอบก่อน`:''};
