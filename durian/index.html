@@ -69,15 +69,14 @@ button:disabled{opacity:.6;cursor:default}
 .opt div{display:grid;gap:3px}.opt b{font-size:18px}.gr{justify-self:start;border:1px solid var(--line);border-radius:6px;padding:0 8px;font-size:15px}
 .opt .act{display:flex}
 .set{border-top:1px solid var(--line);padding:14px 0}.set ol{list-style:none;margin:8px 0;padding:0}.set li{align-items:flex-start}
-#pickbar{position:sticky;bottom:0;background:var(--bg);border-top:3px solid var(--go);padding:12px max(5vw,16px);z-index:4}#pickmsg p{margin:0 0 4px}
+#round:not(:empty){background:var(--soft);border-radius:10px;padding:12px 14px;margin:12px 0}#round p{margin:0 0 4px}.off{opacity:.55;filter:grayscale(1)}.tier button:disabled{background:#6b7265;border-color:#6b7265;color:#fff}
 #v-drugs .chips{margin-top:12px}
 nav a{font-size:15px}
 #buy{grid-column:1/-1}.two2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px}
 #tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:0 32px}.tier{border-top:3px solid var(--go);padding:12px 0 22px;display:flex;flex-direction:column}.tier h3{margin:0;font:500 18px Mitr,Tahoma,sans-serif}.tier ol{list-style:none;margin:0 0 10px;padding:0;flex:1}.tier li{align-items:flex-start}.tier li div{display:grid;gap:2px}.tier a{padding:8px 0;justify-self:start}
-#cam{position:relative;border-radius:10px;overflow:hidden;background:#000}#vid{width:100%;max-height:62vh;object-fit:cover;display:block}#ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#ring path{fill:none;stroke:#fff9;stroke-width:5}#ring path.on{stroke:#5fd13a}#ring circle{fill:#ffd84a;stroke:#26330f;stroke-width:1}#guide{position:absolute;left:0;right:0;bottom:0;margin:0;padding:10px 14px;background:#000b;color:#fff;font:500 18px/1.35 Mitr,Tahoma,sans-serif}#live{position:absolute;left:10px;top:10px;background:#b3261e;color:#fff;border-radius:6px;padding:2px 9px;font-size:14px}
-#slots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin:12px 0}.slot{font-size:13px;line-height:1.25;text-align:center}.slot i{display:grid;place-items:center;aspect-ratio:1;border-radius:8px;border:2px dashed currentColor;margin-bottom:4px;background-size:cover;background-position:center;font:500 18px Mitr,Tahoma,sans-serif}.slot.now i{border-style:solid;background-color:var(--bg);color:var(--ink)}.slot.wait i,.slot.ok i{border-style:solid}.slot.ok i{border-color:var(--go)}
+#cam{position:relative;border-radius:10px;overflow:hidden;background:#000}#vid{width:100%;max-height:62vh;object-fit:cover;display:block}#frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#fffb;stroke-width:1.2;stroke-dasharray:3 2}#frame.on{stroke:#5fd13a;stroke-width:2;stroke-dasharray:none}#guide{position:absolute;left:0;right:0;bottom:0;margin:0;padding:10px 14px;background:#000b;color:#fff;font:500 18px/1.35 Mitr,Tahoma,sans-serif}#live{position:absolute;left:10px;top:10px;background:#b3261e;color:#fff;border-radius:6px;padding:2px 9px;font-size:14px}
 #verdict{scroll-margin-top:72px}#quick{background:var(--bg);color:var(--ink);border-radius:12px;padding:14px;margin:0 0 12px}#quick img{display:block;width:100%;max-height:42vh;object-fit:cover;border-radius:8px;margin-bottom:10px}#quick .sign{border:0;padding:0}#quick .seg button{min-height:56px}
-#v-ripe details{border-top:1px solid var(--line);padding:14px 0}#v-ripe summary{cursor:pointer;font:500 18px/1.6 Mitr,Tahoma,sans-serif;min-height:32px}
+#v-ripe details,#v-drugs details{border-top:1px solid var(--line);padding:14px 0}#v-ripe summary,#v-drugs summary{cursor:pointer;font:500 18px/1.6 Mitr,Tahoma,sans-serif;min-height:32px}
 /* เครื่องที่ยังไม่รู้จัก light-dark() */
 @supports not (color:light-dark(#fff,#000)){:root{--bg:#fff;--ink:#1b2a12;--mute:#56644a;--line:#d5dec6;--top:#ffd84a;--topink:#26330f;--soft:#f1f6e4;--ok:#2f6b1f;--no:#a63d12}
 @media(prefers-color-scheme:dark){:root{--bg:#10190c;--ink:#eef3dc;--mute:#a9b797;--line:#33432a;--top:#3b4a12;--topink:#fff3b8;--soft:#1a2714;--ok:#a5d97a;--no:#ffa27a}}
@@ -93,29 +92,27 @@ nav a{font-size:15px}
 <div><section><h2>ปุ๋ย</h2><p id="fert"></p><div id="fbuy" class="act"></div><p class="mute" style="margin-top:10px">อัตรามาจากแปลงหมอนทองที่ให้ผลแล้ว ต้นเล็กหรือดินต่างกันต้องปรับตามผลวิเคราะห์ดิน</p></section>
 <section><h2>งานช่วงนี้</h2><ul id="todo" class="dot"></ul></section></div></main></div>
 <div id="v-pests" hidden><main class="wrap" style="display:block"><h2 class="t">โรคและแมลง</h2><p>เลือกจากอาการที่เห็น แล้วกดไปดูยาของโรคนั้น</p><label for="q">ค้นอาการหรือชื่อ</label><input id="q" type="search" placeholder="เช่น ใบ ผล เปลือก" style="margin-bottom:12px"><div id="plist"></div></main></div>
-<div id="v-drugs" hidden><header><div class="wrap"><h2 class="t">เลือกยา</h2><div id="cats" class="chips" role="group" aria-label="เลือกโรคหรือแมลง"></div></div></header>
-<main class="wrap"><section id="buy"><h2>ชุดพร้อมซื้อ</h2><div id="site"></div><p id="sitenote" class="mute" style="margin-top:8px"></p><div id="tiers"></div></section><div><section><h2 id="cname"></h2><p id="cnote" class="mute"></p><p id="clast"></p><div id="dlist"></div></section></div>
-<div><section><h2>ชุดหมุนเวียนแนะนำ</h2><p class="mute">แต่ละชุดสลับคนละกลุ่มทุกครั้ง และเริ่มจากตัวที่ไม่ซ้ำกับที่ใช้ล่าสุด</p>
-<div class="two"><div><label for="sdate">เริ่มฉีดวันที่</label><input id="sdate" type="date"></div><div><label for="gap">ห่างกัน (วัน)</label><input id="gap" type="number" min="5" max="30" inputmode="numeric"></div></div><div id="sets"></div></section>
-<section><h2>ประวัติการใช้ยา</h2><ul id="hist"></ul></section></div></main>
-<div id="pickbar" role="status" hidden><div id="pickmsg"></div><div class="act"><button id="pickok" class="main"></button><button id="pickno">ล้างที่เลือก</button></div></div></div>
+<div id="v-drugs" hidden><header><div class="wrap"><h2 class="t">สวนเจออะไรอยู่</h2><p style="margin:6px 0 0">กดเลือกได้หลายอย่าง</p><div id="cats" class="chips" role="group" aria-label="เลือกโรคหรือแมลง"></div></div></header>
+<main class="wrap"><section id="buy"><h2>เลือกชุดเดียว โรคละ 1 ตัว</h2><div id="site"></div><p id="sitenote" class="mute" style="margin-top:8px"></p><div id="round"></div><div id="tiers"></div><p class="mute">ยาคนละโรคให้พ่นแยกกันตามฉลาก อย่าเพิ่งผสมถังเดียวกัน</p></section><div><details><summary>เลือกยาเองทีละตัว</summary><div id="focus" class="chips"></div><h2 id="cname"></h2><p id="cnote" class="mute"></p><div id="dlist"></div></details></div>
+<div><details><summary>ประวัติการใช้ยา</summary><ul id="hist"></ul></details></div></main>
+</div>
 <div id="v-shop" hidden><main class="wrap"><div><h2 class="t">รายการซื้อ</h2><p style="margin:10px 0 0">ซื้อจากเว็บเดียวทั้งรายการ</p><div id="shopsite"></div><div id="total" style="margin-top:10px"></div><div id="basket" style="margin-top:10px"></div><div class="act"><button id="copy">คัดลอกรายการ</button></div></div>
 <div><section><h2>เพิ่มของ</h2><p><a href="#drugs">เลือกยาตามโรคหรือแมลง</a></p><label for="pick">ปุ๋ย</label><select id="pick"></select><div class="act"><button id="padd" class="main">เพิ่มปุ๋ยในรายการซื้อ</button></div></section>
 <p class="warn">ก่อนกดซื้อ ดูเลขทะเบียนวัตถุอันตรายบนฉลาก ชื่อสารสำคัญกับเปอร์เซ็นต์ให้ตรงกับรายการ และดูว่าฉลากให้ใช้กับทุเรียนได้</p></div></main></div>
 <div id="toast" role="status" hidden></div>
 <div id="v-ripe" hidden>
 <header><div class="wrap hero"><h2 style="grid-column:1/-1;margin:0">ผลนี้แก่หรือยัง</h2>
-<div><svg id="art" viewBox="0 0 360 330" role="img" aria-label="ภาพทุเรียน แสดงจุดที่ต้องตรวจ"></svg><div id="cam" hidden><video id="vid" playsinline muted autoplay></video><svg id="ring" viewBox="-50 -50 100 100" aria-hidden="true"></svg><span id="live">กล้องเปิดอยู่</span><p id="guide" role="status"></p></div></div>
-<div aria-live="polite"><p id="verdict"></p><p id="why"></p><p id="ex" style="margin-top:8px;font-size:15px">ตัวเลขนี้เป็นตัวอย่าง กดปุ่มสแกนเพื่อเริ่มของจริง</p>
-<div id="slots" role="list" aria-label="ด้านที่สแกน"></div><p id="ai" role="status"></p><div id="quick" hidden></div>
-<div class="act"><button id="scan" class="main">สแกนรอบลูก</button><button id="snap" hidden>เก็บภาพนี้</button><button id="ask" hidden>ให้ AI อ่านต่อ</button></div></div></div></header>
+<div><svg id="art" viewBox="0 0 360 330" role="img" aria-label="ภาพทุเรียน แสดงจุดที่ต้องตรวจ"></svg><div id="cam" hidden><video id="vid" playsinline muted autoplay></video><svg id="frame" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/></svg><span id="live">กล้องเปิดอยู่</span><p id="guide" role="status"></p></div></div>
+<div aria-live="polite"><p id="verdict"></p><p id="why"></p><p id="ex" style="margin-top:8px;font-size:15px">ตัวเลขนี้เป็นตัวอย่าง กดปุ่มถ่ายเพื่อเริ่มของจริง</p>
+<p id="ai" role="status"></p><div id="quick" hidden></div>
+<div class="act"><button id="scan" class="main">ถ่ายทุเรียน</button><button id="snap" hidden>ถ่ายเลย</button><button id="ask" hidden>ให้ AI อ่านต่อ</button></div></div></div></header>
 <main class="wrap"><div>
 <section><h2>พันธุ์และอายุ</h2>
 <div class="two"><div><label for="kind">พันธุ์</label><select id="kind"></select></div><div><label for="bloom">วันดอกบาน</label><input id="bloom" type="date"></div></div>
 <div id="age"></div></section>
-<details id="photo"><summary>วิธีสแกน</summary><p id="how">กด “สแกนรอบลูก” แล้วเดินรอบลูกหรือหมุนลูกช้า ๆ ให้วงเขียวเต็ม แอปเก็บภาพเองเมื่อภาพชัด ต้องมีอย่างน้อย 4 ด้าน ภาพที่เก็บจะส่งให้ AI อ่านก้าน ปากปลิง หนาม และร่องพู แล้วรวมทุกด้านเป็นผลเดียว</p>
+<details id="photo"><summary>วิธีถ่าย</summary><p id="how">เข้าใกล้ให้ผลเต็มวงแล้วถือนิ่ง แอปเก็บภาพให้เอง ภาพเดียวพอ ไม่ต้องหมุนลูก ภาพจะส่งให้ AI อ่านก้าน ปากปลิง หนาม และร่องพู จุดที่อ่านไม่ได้แอปจะถามต่อ</p>
 <p class="mute">บีบหนามกับเคาะเสียงกล้องดูไม่ได้ ต้องกดตอบเอง</p>
-<label class="file"><input id="shot" type="file" accept="image/*" multiple>เปิดกล้องสดไม่ได้ เลือกรูปหลายด้านแทน</label></details>
+<label class="file"><input id="shot" type="file" accept="image/*">เลือกรูปจากเครื่องแทน</label></details>
 <details><summary>ใส่น้ำหนักเนื้อแห้ง (ไม่บังคับ)</summary><p class="mute">แม่นที่สุด แต่ต้องผ่าลูกตัวอย่าง ชั่งเนื้อก่อนและหลังอบแห้ง ถ้าไม่ได้ทำให้เว้นว่าง</p>
 <div class="two"><div><label for="wet">เนื้อสด (กรัม)</label><input id="wet" type="number" min="0" step="0.1" inputmode="decimal"></div><div><label for="dry">หลังอบ (กรัม)</label><input id="dry" type="number" min="0" step="0.1" inputmode="decimal"></div></div><p id="dm" role="status"></p></details>
 </div><div>
@@ -204,13 +201,13 @@ function art(c){
  $('art').innerHTML=h}
 function draw(){
  const k=KINDS[st.kind],r=judge();
- const done=shots.filter(x=>x?.st=='ok').length,some=shots.some(Boolean),live=stream||(some&&shots.some(x=>x?.st=='wait')&&!paused);
- const left=3-Object.values(st.s).filter(Boolean).length,q=!live&&done>=MIN&&left>0?ORDER.find(i=>st.s[i]==null):null,wait=q&&r.pct==null;
- $('verdict').textContent=live?(done<MIN?`สแกนแล้ว ${done} จาก ${MIN} ด้าน`:`สแกนแล้ว ${done} ด้าน ใช้ได้แล้ว`):wait?`ตอบอีก ${left} จุด`:r.t;
- $('why').textContent=live?(done<MIN?`ต้องมีอย่างน้อย ${MIN} ด้าน`:'เก็บก้านกับผิวใกล้เพิ่มได้ หรือกดหยุดสแกน'):wait?'ภาพพอแล้ว ดูจากผลจริงหรือรูปแล้วกดตอบ จะออกเป็น % ให้ทันที':r.w+(some&&done<MIN?` · ภาพยังไม่พอ มี ${done} จากขั้นต่ำ ${MIN} ด้าน`:'');
- const pic=q&&(q=='stem'||q=='pling'?shots[4]:q=='spine'||q=='groove'?shots[5]||shots[0]:null),key=q?q+left+(pic?.url.length||''):'';
- if($('quick').dataset.key!==key){$('quick').dataset.key=key;$('quick').hidden=!q;$('quick').innerHTML=q?(pic?`<img src="${pic.url}" alt="ภาพที่สแกน">`:'')+sign(SIGNS.find(x=>x[0]==q)):''}
- $('ex').hidden=!st.ex;$('scan').hidden=!!wait;art(live?0:r.c);
+ const got=shot&&(shot.st=='ok'||paused),live=stream||(shot&&!got);
+ const left=3-Object.values(st.s).filter(Boolean).length,q=!live&&got&&left>0?ORDER.find(i=>st.s[i]==null):null,wait=q&&r.pct==null;
+ $('verdict').textContent=live?(shot?'กำลังอ่านภาพ':'เข้าใกล้ให้ผลเต็มวง'):wait?`ตอบอีก ${left} จุด`:r.t;
+ $('why').textContent=live?'ภาพเดียวพอ ไม่ต้องหมุนลูก':wait?'ดูจากผลจริงหรือรูปแล้วกดตอบ จะออกเป็น % ให้ทันที':r.w;
+ const pic=q=='spine'||q=='groove'?shot:null,key=q?q+left+(pic?.url.length||''):'';
+ if($('quick').dataset.key!==key){$('quick').dataset.key=key;$('quick').hidden=!q;$('quick').innerHTML=q?(pic?`<img src="${pic.url}" alt="ภาพที่ถ่าย">`:'')+sign(SIGNS.find(x=>x[0]==q)):''}
+ $('ex').hidden=!st.ex;$('scan').textContent=stream?'ปิดกล้อง':!shot?'ถ่ายทุเรียน':wait?'ถ่ายใหม่':'ถ่ายลูกถัดไป';$('snap').hidden=!stream;$('ask').hidden=!(sample&&paused&&shot?.st=='wait');art(live?0:r.c);
  let a='';
  if(!k.a)a='<p class="mute">ยังไม่พบแหล่งอ้างอิงจำนวนวันของพวงมณี ผลจึงดูจากลักษณะผลและเนื้อแห้งเท่านั้น</p>';
  else if(r.days==null)a=`<p class="mute">ช่วงเก็บเกี่ยว ${k.a[0]}–${k.a[1]} วันหลังดอกบาน</p>`;
@@ -229,29 +226,23 @@ const sign=([k,n,d,y,x])=>`<div class="sign" role="group" aria-label="${n}"><b>$
 $('signs').innerHTML=SIGNS.map(sign).join('');
 $('signs').onclick=$('quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.s[b.dataset.k]=+b.dataset.v;draw();if(e.currentTarget.id=='quick')$('verdict').scrollIntoView({block:'start'})};
 for(const i of['kind','bloom','wet','dry','tag'])$(i).addEventListener('input',()=>{st[i]=$(i).value;draw()});
-/* สแกนรอบลูก: กล้องสดเลือกภาพที่นิ่งและชัดเอง ส่งให้ AI ทีละภาพ แล้วรวมคะแนนทุกด้าน */
-const VIEW=[['ด้านหน้า','เล็งให้เห็นทั้งลูก','one side of the whole fruit'],['ด้านขวา','เดินไปทางขวาราว 1 ใน 4 รอบ','another side of the whole fruit'],['ด้านหลัง','เดินต่อไปด้านหลัง','the back side of the whole fruit'],['ด้านซ้าย','เดินต่ออีก 1 ใน 4 รอบ','the remaining side of the whole fruit'],['ก้าน','เข้าใกล้ก้าน ให้เห็นรอยต่อปากปลิง','close-up of the stem and its abscission joint; not usable if the stem is not visible'],['ผิวใกล้','เข้าใกล้ผิว ให้เห็นปลายหนามและร่องพู','close-up of spine tips and the seam between lobes']];
+/* ถ่ายใกล้ภาพเดียว: กล้องสดเลือกจังหวะที่นิ่งและชัดเอง ถ้ามี AI อ่านภาพก็ส่งให้อ่าน จุดที่เหลือถามผู้ใช้ */
 const APP=!!window.DurianApp;
-if(APP)$('how').textContent='เล็งผลให้อยู่ในวง แล้วเดินรอบลูกหรือหมุนลูกช้า ๆ ส่วนที่สแกนแล้ววงจะเป็นสีเขียว (ตำแหน่งบนวงเป็นค่าประมาณ) พอวงเต็มให้กดตอบ 3 จุดจากผลจริง แอปจะบอกเป็น % AI ในเครื่องเช็กแค่ว่าเป็นผลทุเรียน ยังดูความแก่จากภาพไม่ได้ ภาพไม่ถูกส่งออกจากเครื่อง';
-const EYE=['stem','pling','spine','groove'],MAX=14,MIN=4,N=APP?MIN:VIEW.length,ORDER=['groove','spine','stem','pling','spring','knock'];   // MIN = ภาพขั้นต่ำ ที่เหลือไม่บังคับ
-let sample=null,shots=[],stream=null,timer=0,turn=0,busy=false,calls=0,paused=false,opening=false;
-const nextSlot=()=>{for(let i=0;i<N;i++)if(!shots[i])return i;return-1};
-function slots(){const n=nextSlot();draw();
- $('slots').innerHTML=VIEW.slice(0,N).map(([v],i)=>{const x=shots[i];return`<div role="listitem" class="slot ${x?x.st:i==n&&stream?'now':''}"><i ${x?`style="background-image:url(${x.url})"`:''}>${x?'':i+1}</i>${v}${x?`<br>${x.st=='wait'?'รออ่าน':'ได้แล้ว'}`:i>=MIN?'<br>ไม่บังคับ':''}</div>`}).join('');
- $('scan').textContent=stream?'หยุดสแกน':shots.some(Boolean)?(n<0?'สแกนลูกถัดไป':n>=MIN?'เก็บภาพเพิ่ม (ไม่บังคับ)':'สแกนต่อ'):'สแกนรอบลูก';$('snap').hidden=!stream;$('ask').hidden=!(sample&&paused&&shots.some(x=>x?.st=='wait'))}
-function merge(){for(const k of EYE){let sum=0,seen=0;shots.forEach((x,i)=>{const v=x?.a?.[k];if(v===1||v===-1){seen++;sum+=v*((i==4&&(k=='stem'||k=='pling'))||(i==5&&(k=='spine'||k=='groove'))?2:1)}});if(seen)st.s[k]=Math.sign(sum);else delete st.s[k]}draw()}
-function closing(){const got=EYE.filter(k=>st.s[k]).length,n=shots.filter(Boolean).length;if(!sample&&!$('quick').hidden)$('verdict').scrollIntoView({block:'start'});$('ai').textContent=!sample&&APP?`เก็บได้ ${n} ภาพแล้ว`:!sample?`เก็บได้ ${n} ภาพแล้ว แต่ AI ใช้ได้เมื่อเปิดแอปนี้ใน Claude`:`ครบ 6 ด้าน AI อ่านได้ ${got} จาก 4 จุด บีบหนามกับเคาะเสียงแล้วกดตอบด้านล่างด้วย`}
+if(APP)$('how').textContent='เข้าใกล้ให้ผลเต็มวงแล้วถือนิ่ง แอปเก็บภาพให้เอง ภาพเดียวพอ ไม่ต้องหมุนลูก แล้วกดตอบ 3 จุดจากผลจริง แอปจะบอกเป็น % AI ในเครื่องเช็กแค่ว่าเป็นผลทุเรียน ยังดูความแก่จากภาพไม่ได้ ภาพไม่ถูกส่งออกจากเครื่อง';
+const EYE=['stem','pling','spine','groove'],MAX=6,ORDER=['groove','spine','stem','pling','spring','knock'];
+let sample=null,shot=null,stream=null,timer=0,turn=0,busy=false,calls=0,paused=false,opening=false;
+function merge(){for(const k of EYE){const v=shot?.a?.[k];if(v===1||v===-1)st.s[k]=v;else delete st.s[k]}draw()}
 async function pump(){
- if(busy||paused||!sample)return;const i=shots.findIndex(x=>x?.st=='wait');
- if(i<0){if(nextSlot()<0){stop();closing()}return}
- if(calls>=MAX){paused=true;stop();$('ai').textContent='ลองครบจำนวนต่อรอบแล้ว กดตอบเองด้านล่าง หรือเริ่มลูกใหม่';slots();$('ask').hidden=true;return}
- const my=turn,x=shots[i];busy=true;calls++;$('ai').textContent=`AI กำลังอ่าน${VIEW[i][0]}`;
- try{const a=await sample.json(`This is one frame from a walk-around scan of a single ${KINDS[st.kind].n} durian. Expected view: ${VIEW[i][2]}. Judge only what is clearly visible in this frame. Return JSON only: {"ok":true|false,"why":"if not ok, one short Thai instruction to the person","stem":1|0|-1,"pling":1|0|-1,"spine":1|0|-1,"groove":1|0|-1}. ok is false when there is no durian or the frame is unusable for this view. 1 = mature sign, -1 = immature sign, 0 = not visible or unsure. Mature: stem thick, dark, rough; pling (the abscission joint on the stem) swollen with a clear seam; spine tips dry and dark brown, spines spread wide; seams between lobes clearly visible. Use 0 freely. Do not give an overall verdict.`,{images:[x.blob],cache:false});
+ if(busy||paused||!sample||shot?.st!='wait')return;
+ if(calls>=MAX){paused=true;stop();$('ai').textContent='ลองครบจำนวนต่อลูกแล้ว กดตอบเองได้เลย';return}
+ const my=turn,x=shot;busy=true;calls++;$('ai').textContent='AI กำลังอ่านภาพ';
+ try{const a=await sample.json(`This is one close-up photo of a single ${KINDS[st.kind].n} durian. Judge only what is clearly visible. Return JSON only: {"ok":true|false,"why":"if not ok, one short Thai instruction to the person","stem":1|0|-1,"pling":1|0|-1,"spine":1|0|-1,"groove":1|0|-1}. ok is false when there is no durian or the photo is unusable. 1 = mature sign, -1 = immature sign, 0 = not visible or unsure. Mature: stem thick, dark, rough; pling (the abscission joint on the stem) swollen with a clear seam; spine tips dry and dark brown, spines spread wide; seams between lobes clearly visible. Use 0 freely. Do not give an overall verdict.`,{images:[x.blob],cache:false});
   if(my!=turn)return;
-  if(a?.ok===true){x.st='ok';x.a=a;$('ai').textContent=`อ่าน${VIEW[i][0]}แล้ว`}else{shots[i]=undefined;$('ai').textContent=`${VIEW[i][0]}ยังใช้ไม่ได้ ${typeof a?.why=='string'?a.why.slice(0,120):'ถ่ายใหม่อีกครั้ง'}`;if(i<4)for(const d of[11,0,1])seen[(i*3+d)%12]=false}
+  if(a?.ok===true){x.st='ok';x.a=a;stop();const n=EYE.filter(k=>a[k]===1||a[k]===-1).length;$('ai').textContent=`AI อ่านได้ ${n} จาก 4 จุด`}
+  else{shot=null;$('ai').textContent=`ภาพนี้ยังใช้ไม่ได้ ${typeof a?.why=='string'?a.why.slice(0,120):'ถ่ายใหม่อีกครั้ง'}`}
   merge()}
- catch(e){if(my!=turn)return;paused=true;if(nextSlot()<0)stop();$('ai').textContent=e?.code=='rate_limited'?'ใช้ AI บ่อยเกินไป รอสักครู่แล้วกด “ให้ AI อ่านต่อ”':'AI อ่านภาพไม่สำเร็จ กด “ให้ AI อ่านต่อ” หรือกดตอบเองด้านล่าง'}
- finally{if(my==turn){busy=false;slots();pump()}}}
+ catch(e){if(my!=turn)return;paused=true;stop();$('ai').textContent=e?.code=='rate_limited'?'ใช้ AI บ่อยเกินไป รอสักครู่แล้วกด “ให้ AI อ่านต่อ” หรือกดตอบเอง':'AI อ่านภาพไม่สำเร็จ กด “ให้ AI อ่านต่อ” หรือกดตอบเอง'}
+ finally{if(my==turn){busy=false;draw()}}}
 let isDurian=null;   // AI ในเครื่อง: ผลทุเรียนหรือไม่ (มีเฉพาะแอปที่ลงเครื่อง)
 if(APP)(async()=>{try{
  const o=await import('./ort.wasm.bundle.min.mjs');o.env.wasm.numThreads=1;o.env.wasm.wasmPaths={wasm:new URL('./ort-wasm-simd-threaded.wasm',location.href).href};
@@ -260,64 +251,43 @@ if(APP)(async()=>{try{
   for(let i=0;i<50176;i++)for(let k=0;k<3;k++)f[k*50176+i]=d[i*4+k]/255;return(await net.run({x:new o.Tensor('float32',f,[1,3,224,224])})).p.data[0]}
  const t0=performance.now();await isDurian(c,224,224);console.info('on-device AI ready, ms per photo: '+Math.round(performance.now()-t0));
 }catch(e){isDurian=null;console.warn('no on-device AI',e)}})();
-async function put(src,w,h,i=nextSlot()){if(i<0)return;const my=turn,q=Math.min(1,1024/Math.max(w,h)),c=document.createElement('canvas');c.width=w*q;c.height=h*q;c.getContext('2d').drawImage(src,0,0,c.width,c.height);
- const x=shots[i]={st:'wait',url:c.toDataURL('image/jpeg',.6)};x.blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));if(my!=turn||shots[i]!=x)return;
- if(!sample)x.st='ok';const n=nextSlot();if(n<0&&(!sample||paused)||n==MIN&&!sample){stop();if(!sample)closing()}slots();pump()}
-/* สแกนแบบวิดีโอ: ดูว่าผิวกลางผลเลื่อนไปเท่าไร แปลงเป็นมุมที่หมุนไปแล้ว ใช้ได้ทั้งเดินรอบลูกและหมุนลูก
-   RAD คือรัศมีผลในภาพที่สมมติไว้ (จากภาพกว้าง 160) มุมจึงเป็นค่าประมาณ ไม่ใช่ค่าที่วัด */
-const Z=160,RAD=70,tiny=document.createElement('canvas');tiny.width=tiny.height=Z;const tx=tiny.getContext('2d',{willReadFrequently:true});
-let prev,last,peak,still,at,ref,shx,shy,turned,seen=[],isIt,checking=false,checkedAt=0;
-const gap2=(a,b)=>{let d=0;for(let i=0;i<a.length;i+=7)d+=Math.abs(a[i]-b[i]);return d/(a.length/7)};
-const quad=()=>((Math.round(turned/90)%4)+4)%4,seg=()=>((Math.round(turned/30)%12)+12)%12;
-function follow(g){   // g = ความต่างแนวนอนของความสว่าง จึงไม่สะดุดเมื่อแสงเปลี่ยน
- if(!ref){ref=g;shx=shy=0;return}
- const cost=(dx,dy)=>{let d=0;for(let y=44;y<116;y+=3)for(let x=50;x<110;x+=2)d+=Math.abs(ref[y*Z+x]-g[(y+dy)*Z+x+dx]);return d};
- let best=1e9,bx=0,by=0,sum=0,n=0;const x0=Math.round(shx),y0=Math.round(shy);
- for(let dy=y0-4;dy<=y0+4;dy+=2)for(let dx=x0-9;dx<=x0+9;dx++){const c=cost(dx,dy);sum+=c;n++;if(c<best){best=c;bx=dx;by=dy}}
- for(const dy of[by-1,by+1]){const c=cost(bx,dy);if(c<best){best=c;by=dy}}
- if(best>sum/n*.88){ref=g;shx=shy=0;return}   // จับลายไม่ได้ เริ่มจับใหม่ ไม่เดามุม
- const l=cost(bx-1,by),r=cost(bx+1,by),x=bx+(l+r>2*best?(l-r)/(2*(l+r-2*best)):0);
- turned-=(x-shx)/RAD*180/Math.PI;shx=x;shy=by;
- if(Math.abs(x)>14||Math.abs(by)>10){ref=g;shx=shy=0}}
-function ring(){const p=(a,r)=>[(Math.sin(a)*r).toFixed(1),(Math.cos(a)*r).toFixed(1)].join(' ');let h='';
- for(let k=0;k<12;k++){const a=(k*30-12)*Math.PI/180,b=(k*30+12)*Math.PI/180;h+=`<path class="${seen[k]?'on':''}" d="M${p(a,44)}A44 44 0 0 0 ${p(b,44)}"/>`}
- const [x,y]=p(turned*Math.PI/180,44).split(' ');$('ring').innerHTML=h+`<circle cx="${x}" cy="${y}" r="3.6"/>`}
-function look(){const v=$('vid');if(!stream||!v.videoWidth)return;if(nextSlot()<0){$('guide').textContent='เก็บครบแล้ว รอ AI อ่าน';return}
+async function put(src,w,h){if(shot)return;const my=turn,q=Math.min(1,1024/Math.max(w,h)),c=document.createElement('canvas');c.width=w*q;c.height=h*q;c.getContext('2d').drawImage(src,0,0,c.width,c.height);
+ const x=shot={st:'wait',url:c.toDataURL('image/jpeg',.7)};x.blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));if(my!=turn||shot!=x)return;
+ if(sample){draw();return pump()}
+ x.st='ok';stop();$('ai').textContent='';$('verdict').scrollIntoView({block:'start'})}
+const Z=64,tiny=document.createElement('canvas');tiny.width=tiny.height=Z;const tx=tiny.getContext('2d',{willReadFrequently:true});
+let prev,peak,still,at,isIt,checking=false,checkedAt=0;
+function look(){const v=$('vid');if(!stream||!v.videoWidth||shot)return;
  const w=v.videoWidth,h=v.videoHeight,m=Math.min(w,h);tx.drawImage(v,(w-m)/2,(h-m)/2,m,m,0,0,Z,Z);
- const p=tx.getImageData(0,0,Z,Z).data,f=new Float32Array(Z*Z),g=new Float32Array(Z*Z);let sum=0,sh=0;for(let k=0;k<Z*Z;k++)sum+=f[k]=p[k*4]*.3+p[k*4+1]*.6+p[k*4+2]*.1;
- for(let y=20;y<Z-20;y++)for(let x=20;x<Z-20;x++){const k=y*Z+x;g[k]=f[k+1]-f[k-1];sh+=Math.abs(4*f[k]-f[k-1]-f[k+1]-f[k-Z]-f[k+Z])}sh/=14400;
- const move=prev?gap2(prev,f):99;prev=f;peak=Math.max(sh,peak*.985);follow(g);
- if(isDurian&&!checking&&Date.now()-checkedAt>600){checking=true;const my=stream;isDurian(v,w,h).then(q=>{if(my==stream)isIt=q>=.5}).catch(()=>{isIt=true}).finally(()=>{checking=false;checkedAt=Date.now()})}
- const around=[0,1,2,3].some(k=>!shots[k]),i=around?quad():nextSlot(),say=t=>{if($('guide').textContent!=t)$('guide').textContent=t};
- if(isIt&&around)seen[seg()]=true;for(let k=0;k<4;k++)if(shots[k])for(const d of[11,0,1])seen[(k*3+d)%12]=true;ring();
- if(sum/(Z*Z)<40){still=0;return say('มืดไป หาที่สว่างกว่านี้')}
- if(!isIt){still=0;return say('เล็งผลทุเรียนให้อยู่ในวง ถ้าใช่แล้วกด “เก็บภาพนี้”')}
- if(around&&shots[i]||around&&Math.abs(turned-Math.round(turned/90)*90)>30){still=0;return say(move>24?'ช้าลงอีกนิด':'หมุนต่อช้า ๆ ให้วงเขียวเต็ม')}
- if(!around&&last&&gap2(last,f)<11)return say(`${VIEW[i][0]}: ${VIEW[i][1]}`);
- if(sh<3||sh<peak*.55||move>24){still=0;return say('ช้าลงอีกนิด ภาพยังไม่ชัด')}
- say('กำลังเก็บ หมุนต่อช้า ๆ');if(++still>(around?1:4)&&Date.now()-at>700)grab(i)}
-function grab(i){const v=$('vid');if(!v.videoWidth)return;last=prev;still=0;at=Date.now();navigator.vibrate?.(40);put(v,v.videoWidth,v.videoHeight,i)}
-function stop(){clearInterval(timer);stream?.getTracks().forEach(t=>t.stop());stream=null;$('vid').srcObject=null;$('cam').hidden=true;$('art').style.display='';slots()}
-function fresh(){turn++;shots=[];busy=paused=false;calls=0;last=null;$('ai').textContent=''}
+ const p=tx.getImageData(0,0,Z,Z).data,f=new Float32Array(Z*Z);let sum=0,sh=0,move=prev?0:99;for(let k=0;k<Z*Z;k++){sum+=f[k]=p[k*4]*.3+p[k*4+1]*.6+p[k*4+2]*.1;if(prev)move+=Math.abs(f[k]-prev[k])/(Z*Z)}
+ for(let y=1;y<Z-1;y++)for(let x=1;x<Z-1;x++){const k=y*Z+x;sh+=Math.abs(4*f[k]-f[k-1]-f[k+1]-f[k-Z]-f[k+Z])}sh/=3844;prev=f;peak=Math.max(sh,peak*.985);
+ if(isDurian&&!checking&&Date.now()-checkedAt>400){checking=true;const my=stream;isDurian(v,w,h).then(q=>{if(my==stream)isIt=q>=.5}).catch(()=>{isIt=true}).finally(()=>{checking=false;checkedAt=Date.now()})}
+ const say=(t,ok)=>{if($('guide').textContent!=t)$('guide').textContent=t;$('frame').classList.toggle('on',!!ok);if(!ok)still=0};
+ if(sum/(Z*Z)<40)return say('มืดไป หาที่สว่างกว่านี้');
+ if(!isIt)return say('เล็งทุเรียนให้เต็มวง ถ้าใช่แล้วกด “ถ่ายเลย”');
+ if(move>12||sh<3||sh<peak*.6)return say('ถือให้นิ่ง');
+ say('ดีแล้ว ค้างไว้',true);if(++still>8&&Date.now()-at>1500)grab()}
+function grab(){const v=$('vid');if(!v.videoWidth)return;still=0;navigator.vibrate?.(40);put(v,v.videoWidth,v.videoHeight)}
+function stop(){clearInterval(timer);stream?.getTracks().forEach(t=>t.stop());stream=null;$('vid').srcObject=null;$('cam').hidden=true;$('art').style.display='';draw()}
+function fresh(){turn++;shot=null;busy=paused=false;calls=0;$('ai').textContent=''}
 $('scan').onclick=async()=>{
  if(stream)return stop();if(opening)return;
  if(st.ex){st={...blank(),kind:st.kind};fill()}
- if(nextSlot()<0){st={...blank(),kind:st.kind,bloom:st.bloom};fresh();slots();fill()}
+ if(shot){st={...blank(),kind:st.kind,bloom:st.bloom};fresh();fill()}
  opening=true;const my=turn;
  try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:960}}});
   if(my!=turn||$('v-ripe').hidden||document.hidden){s.getTracks().forEach(t=>t.stop());return}
-  stream=s;$('vid').srcObject=s;$('cam').hidden=false;$('art').style.display='none';prev=ref=null;peak=still=0;if(!shots.some(Boolean)){turned=0;seen=[]}isIt=!isDurian;checkedAt=0;ring();at=Date.now()+500;await $('vid').play().catch(()=>{});timer=setInterval(look,100);$('ai').textContent=sample?'':APP?'':'ยังไม่ได้เชื่อม AI แอปจะเก็บภาพให้ก่อน';slots();$('cam').scrollIntoView({block:'center'})}
- catch(e){$('ai').textContent=e?.name=='NotFoundError'?'ไม่พบกล้องในเครื่องนี้ เลือกรูปหลายด้านแทนได้':APP?'เปิดกล้องไม่ได้ เปิดสิทธิ์กล้องของแอปนี้ในหน้าตั้งค่าเครื่อง แล้วกดสแกนอีกครั้ง':'เปิดกล้องสดไม่ได้ ถ้าเพิ่งกดอนุญาต ให้กดสแกนอีกครั้ง ถ้าเปิดอยู่ในแอป Claude บนมือถือ ให้เปิดลิงก์นี้ใน Chrome หรือ Safari แทน'}
+  stream=s;$('vid').srcObject=s;$('cam').hidden=false;$('art').style.display='none';prev=null;peak=still=0;isIt=!isDurian;checkedAt=0;at=Date.now()+500;await $('vid').play().catch(()=>{});timer=setInterval(look,100);$('ai').textContent='';draw();$('cam').scrollIntoView({block:'center'})}
+ catch(e){$('ai').textContent=e?.name=='NotFoundError'?'ไม่พบกล้องในเครื่องนี้ เลือกรูปจากเครื่องแทนได้':APP?'เปิดกล้องไม่ได้ เปิดสิทธิ์กล้องของแอปนี้ในหน้าตั้งค่าเครื่อง แล้วกดถ่ายอีกครั้ง':'เปิดกล้องสดไม่ได้ ถ้าเพิ่งกดอนุญาต ให้กดถ่ายอีกครั้ง ถ้าเปิดอยู่ในแอป Claude บนมือถือ ให้เปิดลิงก์นี้ใน Chrome หรือ Safari แทน'}
  finally{opening=false}};
-$('snap').onclick=()=>{const q=quad();grab(shots[q]?nextSlot():q)};$('ask').onclick=()=>{paused=false;slots();pump()};
+$('snap').onclick=grab;$('ask').onclick=()=>{paused=false;draw();pump()};
 addEventListener('hashchange',()=>{if(stream&&location.hash!='#ripe')stop()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&stream)stop()});
-$('new').onclick=()=>{st={...blank(),kind:st.kind,bloom:st.ex?'':st.bloom};fresh();if(stream)stop();slots();$('shot').value='';fill();scrollTo(0,0)};
+$('new').onclick=()=>{st={...blank(),kind:st.kind,bloom:st.ex?'':st.bloom};fresh();if(stream)stop();$('shot').value='';fill();scrollTo(0,0)};
 $('save').onclick=()=>{const r=judge();log.unshift({tag:st.tag.trim()||'ลูกที่ '+(log.length+1),t:r.t,kind:KINDS[st.kind].n,days:r.days,at:th(new Date())});log=log.slice(0,200);keep('durian-log',log);list()};
 $('log').onclick=e=>{const b=e.target.closest('button');if(b){log.splice(+b.dataset.i,1);keep('durian-log',log);list()}};
-$('shot').onchange=async e=>{const fs=[...e.target.files].slice(0,6);e.target.value='';if(!fs.length)return;if(stream)stop();if(st.ex){st={...blank(),kind:st.kind};fill()}if(nextSlot()<0){fresh();merge()}
- for(const f of fs)try{const im=await createImageBitmap(f);await put(im,im.width,im.height)}catch{$('ai').textContent='เปิดบางรูปไม่ได้ ลองใช้ไฟล์ JPG หรือ PNG'}};
+$('shot').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(stream)stop();if(st.ex||shot){st={...blank(),kind:st.kind,bloom:st.ex?'':st.bloom};fresh();fill()}
+ try{const im=await createImageBitmap(f);await put(im,im.width,im.height)}catch{$('ai').textContent='เปิดรูปนี้ไม่ได้ ลองใช้ไฟล์ JPG หรือ PNG'}};
 fill();list();
-slots();
 (async()=>{try{const s=await window.claude?.use('sample');if(s&&(await s.limits()).images){sample=s;pump()}}catch{}})();
 }
 </script>
@@ -357,32 +327,23 @@ const EV={D:'หน่วยงานเกษตรแนะนำในทุ�
 const L='อัตราตามฉลาก',W20=' ต่อน้ำ 20 ลิตร';
 const CAT={
  phy:{n:'ไฟทอปธอรา',t:'ไฟทอปธอรา รากเน่าโคนเน่า',note:'ใช้กับรากเน่า โคนเน่า และผลเน่า หยุดพ่นอย่างน้อย 15 วันก่อนตัด',
-  d:[['fosetyl','พ่นหรือราดดิน 30–50 กรัม'+W20,'D'],['metalaxyl','พ่นหรือราดดิน 30–50 กรัม'+W20+' ทาแผล 50–60 กรัมต่อน้ำ 1 ลิตร','D','พบเชื้อดื้อยานี้แล้วในบางสวน อย่าใช้ติดกัน'],['phos','ผสมน้ำ 1:1 ฉีดเข้าลำต้น 20 มล. ต่อต้น','D'],['vali','ทาแผลหลังถากเปลือก '+L,'D'],['propa','ทาแผลหลังถากเปลือก '+L,'D'],['cymo',L,'L'],['dimet',L,'L','ผลแล็บต่างกันตามสวน'],['etha',L,'L'],['tric','ใส่ดินรอบโคนต้นตามฉลาก','D','ชีวภัณฑ์ ใช้ป้องกันควบคู่ได้']],
-  s:[['พ่นหรือราดดิน',['fosetyl','dimet','cymo']],['เมื่อมีแผลที่โคนหรือกิ่ง',['metalaxyl','phos','vali']],['เลี่ยงเมทาแลกซิล',['etha','fosetyl','cymo']]]},
+  d:[['fosetyl','พ่นหรือราดดิน 30–50 กรัม'+W20,'D'],['metalaxyl','พ่นหรือราดดิน 30–50 กรัม'+W20+' ทาแผล 50–60 กรัมต่อน้ำ 1 ลิตร','D','พบเชื้อดื้อยานี้แล้วในบางสวน อย่าใช้ติดกัน'],['phos','ผสมน้ำ 1:1 ฉีดเข้าลำต้น 20 มล. ต่อต้น','D'],['vali','ทาแผลหลังถากเปลือก '+L,'D'],['propa','ทาแผลหลังถากเปลือก '+L,'D'],['cymo',L,'L'],['dimet',L,'L','ผลแล็บต่างกันตามสวน'],['etha',L,'L'],['tric','ใส่ดินรอบโคนต้นตามฉลาก','D','ชีวภัณฑ์ ใช้ป้องกันควบคู่ได้']]},
  fus:{n:'ฟิวซาเรียม',t:'ฟิวซาเรียม กิ่งแห้ง',note:'ยังไม่พบประกาศทางการที่ให้อัตรายาสำหรับโรคนี้ในทุเรียน รายการนี้จึงมาจากผลแล็บ ตัดกิ่งเป็นโรคไปทำลายก่อนใช้ยา',
-  d:[['proc',L,'L','ไม่พบเชื้อดื้อใน 7 ไอโซเลตที่ทดสอบ'],['cben',L,'L','ยับยั้งเส้นใยได้ดีที่สุดในงานทดสอบ 4 สาร'],['flua',L,'L','กดเชื้อไตรโคเดอร์มา อย่าใช้ร่วมกัน'],['dife',L,'L','บางไอโซเลตเริ่มทน'],['manc',L,'L','เชื้อส่วนใหญ่ทนปานกลาง ใช้เป็นตัวสลับ'],['tric','ทาแผลหรือรดโคนต้นตามฉลาก','L','ชีวภัณฑ์']],
-  s:[['ชุดหลัก',['proc','flua','cben']],['ใช้ยาหาซื้อง่าย',['cben','manc','proc']],['ไม่ใช้คาร์เบนดาซิม',['dife','flua','manc']]]},
+  d:[['proc',L,'L','ไม่พบเชื้อดื้อใน 7 ไอโซเลตที่ทดสอบ'],['cben',L,'L','ยับยั้งเส้นใยได้ดีที่สุดในงานทดสอบ 4 สาร'],['flua',L,'L','กดเชื้อไตรโคเดอร์มา อย่าใช้ร่วมกัน'],['dife',L,'L','บางไอโซเลตเริ่มทน'],['manc',L,'L','เชื้อส่วนใหญ่ทนปานกลาง ใช้เป็นตัวสลับ'],['tric','ทาแผลหรือรดโคนต้นตามฉลาก','L','ชีวภัณฑ์']]},
  leaf:{n:'ใบติด ใบจุด',t:'ใบติด ใบไหม้ ใบจุด',note:'พ่นทั่วทรงพุ่มทุก 7–10 วันเมื่อระบาด',
-  d:[['hexa','20 มล.'+W20,'D'],['pent','10 มล.'+W20,'D'],['tebtri','10 กรัม'+W20,'D'],['cophy','30 กรัม'+W20,'D'],['copox','30–50 กรัม'+W20,'D'],['tolc','20 กรัม'+W20,'D'],['flut','20 มล.'+W20,'D'],['azox','10 มล.'+W20,'D','สำหรับใบจุด']],
-  s:[['ชุดหลัก',['hexa','pent','tolc']],['ยาผสมสลับทองแดง',['tebtri','cophy','pent']],['เน้นใบจุด',['azox','copox','hexa']]]},
+  d:[['hexa','20 มล.'+W20,'D'],['pent','10 มล.'+W20,'D'],['tebtri','10 กรัม'+W20,'D'],['cophy','30 กรัม'+W20,'D'],['copox','30–50 กรัม'+W20,'D'],['tolc','20 กรัม'+W20,'D'],['flut','20 มล.'+W20,'D'],['azox','10 มล.'+W20,'D','สำหรับใบจุด']]},
  psy:{n:'เพลี้ยไก่แจ้',t:'เพลี้ยไก่แจ้',note:'พ่นเฉพาะช่วงแตกใบอ่อน ห่างกัน 7–10 วัน',
-  d:[['lamb','10–40 มล.'+W20,'D','เอกสารทางการให้อัตราไม่ตรงกัน ยึดฉลาก'],['carb','60 กรัม'+W20,'D'],['dino','15 กรัม'+W20,'D'],['imi',L,'D','ถ้าเป็นสูตร 70% WG ใช้ 5 กรัม'+W20],['thia',L,'D'],['bupr',L,'D'],['cyan',L,'D'],['spiro',L,'D']],
-  s:[['ชุดหลัก',['lamb','thia','carb']],['ใช้ไดโนทีฟูแรน',['dino','lamb','carb']]]},
+  d:[['lamb','10–40 มล.'+W20,'D','เอกสารทางการให้อัตราไม่ตรงกัน ยึดฉลาก'],['carb','60 กรัม'+W20,'D'],['dino','15 กรัม'+W20,'D'],['imi',L,'D','ถ้าเป็นสูตร 70% WG ใช้ 5 กรัม'+W20],['thia',L,'D'],['bupr',L,'D'],['cyan',L,'D'],['spiro',L,'D']]},
  thr:{n:'เพลี้ยไฟ',t:'เพลี้ยไฟ',note:'เลี่ยงพ่นช่วงดอกบาน เพราะกระทบผึ้งและแมลงผสมเกสร',
-  d:[['imi','10 มล.'+W20,'D'],['fip','10 มล.'+W20,'D'],['spin','15–20 มล.'+W20,'O'],['emam','30 มล.'+W20,'O'],['cyan','30–40 มล.'+W20,'O']],
-  s:[['ชุดหลัก',['imi','fip','spin']],['เมื่อใช้ชุดหลักแล้วเอาไม่อยู่',['emam','cyan','spin']]]},
+  d:[['imi','10 มล.'+W20,'D'],['fip','10 มล.'+W20,'D'],['spin','15–20 มล.'+W20,'O'],['emam','30 มล.'+W20,'O'],['cyan','30–40 มล.'+W20,'O']]},
  mea:{n:'เพลี้ยแป้ง',t:'เพลี้ยแป้ง',note:'พ่นเฉพาะต้นที่พบ และกันมดขึ้นต้น',
-  d:[['carb','50 กรัม'+W20,'D'],['imi','20 มล.'+W20,'O'],['bupr','25–40 มล.'+W20,'O'],['dino','20 กรัม'+W20,'D','แนะนำให้พ่นก่อนห่อผล'],['spiro',L,'O']],
-  s:[['ชุดหลัก',['carb','imi','bupr']]]},
+  d:[['carb','50 กรัม'+W20,'D'],['imi','20 มล.'+W20,'O'],['bupr','25–40 มล.'+W20,'O'],['dino','20 กรัม'+W20,'D','แนะนำให้พ่นก่อนห่อผล'],['spiro',L,'O']]},
  mite:{n:'ไรแดง',t:'ไรแดง',note:'พ่นทั้งต้น เน้นส่วนยอด เฉพาะเมื่อพบระบาด',
-  d:[['prop','30 กรัม'+W20,'D'],['ami','30 มล.'+W20,'D'],['hexy','40 มล.'+W20,'D'],['fenp','10–20 มล.'+W20,'O'],['pyri',L,'O']],
-  s:[['ชุดหลัก',['prop','ami','hexy']],['สลับเฟนไพรอกซิเมต',['fenp','hexy','prop']]]},
+  d:[['prop','30 กรัม'+W20,'D'],['ami','30 มล.'+W20,'D'],['hexy','40 มล.'+W20,'D'],['fenp','10–20 มล.'+W20,'O'],['pyri',L,'O']]},
  worm:{n:'หนอนเจาะผล',t:'หนอนเจาะผล',note:'พ่นเฉพาะผลที่พบ เขี่ยหนอนออกและห่อผลช่วยลดการใช้ยา',
-  d:[['lamb','20 มล.'+W20,'D'],['carb','50 กรัม'+W20,'D','สำหรับตัวเต็มวัยของหนอนเจาะเมล็ด'],['delta','15 มล.'+W20,'D','สำหรับตัวเต็มวัยของหนอนเจาะเมล็ด'],['emam',L,'O'],['spin',L,'O'],['cyan',L,'O']],
-  s:[['ชุดหลัก',['lamb','emam','cyan']],['สลับคาร์บาริล',['carb','spin','lamb']]]},
+  d:[['lamb','20 มล.'+W20,'D'],['carb','50 กรัม'+W20,'D','สำหรับตัวเต็มวัยของหนอนเจาะเมล็ด'],['delta','15 มล.'+W20,'D','สำหรับตัวเต็มวัยของหนอนเจาะเมล็ด'],['emam',L,'O'],['spin',L,'O'],['cyan',L,'O']]},
  hop:{n:'จักจั่น',t:'เพลี้ยจักจั่นฝอย',note:'ยังไม่พบประกาศทางการที่เปิดอ่านได้ รายการนี้มาจากบริษัทและร้านเกษตร พ่นช่วงใบอ่อน 2–3 ครั้ง ห่างกัน 5–7 วัน และสลับกลุ่ม',
-  d:[['bupr','30 มล.'+W20,'P','คุมไข่และตัวอ่อน'],['fip','30 มล.'+W20,'P'],['imi','20–40 มล.'+W20,'P'],['thia','10 กรัม'+W20,'P'],['lamb',L,'P'],['spiro',L,'O']],
-  s:[['ชุดหลัก',['imi','bupr','fip']],['ใช้ไทอะมีทอกแซม',['thia','fip','lamb']]]}};
+  d:[['bupr','30 มล.'+W20,'P','คุมไข่และตัวอ่อน'],['fip','30 มล.'+W20,'P'],['imi','20–40 มล.'+W20,'P'],['thia','10 กรัม'+W20,'P'],['lamb',L,'P'],['spiro',L,'O']]}};
 /* ราคาจากหน้าค้นหา Lazada วันที่ PDATE: i=รหัสสินค้า p=บาท a=ขนาด(กรัม/มล.) s=ขายแล้ว r=จำนวนรีวิว x=เปอร์เซ็นต์ต่างจากรายการยา rt=อัตราของสูตรนั้น */
 const PDATE='29 ธ.ค. 2569';
 const LIST={
@@ -423,16 +384,8 @@ const LIST={
  ami:{d:'ami',n:'อินทราซ (อะมิทราซ 20% EC)',q:'1 ลิตร',a:1000,i:4786701868,p:360,s:180,r:34},
  fenp:{d:'fenp',n:'ออทุส (เฟนไพรอกซิเมต 5% SC)',q:'1 ลิตร',a:1000,i:560722612,p:860,s:596,r:59}};
 const TIER=['ราคาถูก','ราคากลาง','ราคาแพง'];
-/* [เหตุผล, [รายการ หรือ [รายการ,จำนวน]]] เรียง ถูก กลาง แพง */
-const BUY={
- phy:[['ซองเล็กสองตัวกับถุงใหญ่หนึ่งตัว เหมาะกับสวนไม่กี่ต้น',['metaS','dimS','fose']],['ถุง 1 กก. ทุกตัว ใช้ได้หลายรอบ',['metaL','foseL','cym']],['ไม่ใช้เมทาแลกซิลที่พบเชื้อดื้อแล้ว และมีตัวฉีดเข้าลำต้น',['phos','dimL','cym']]],
- fus:[['มีแค่ 2 ตัว เพราะตัวที่ 3 ที่มีผลแล็บราคาสูงกว่านี้มาก',['cben','manc']],['เพิ่มโพรคลอราซที่ยังไม่พบเชื้อดื้อ',['proc','cben','manc']],['ตัวยาเหมือนชุดกลาง ต่างที่ยี่ห้อ',['procC','cbenB','mancT']]],
- psy:[['ตัวพื้นฐาน 3 กลุ่ม',['lamb','imi','carbS']],['เพิ่มบูโพรเฟซินคุมไข่และตัวอ่อน',['thia','lamb','bupr']],['ใช้กลุ่มใหม่ เหมาะเมื่อชุดถูกเอาไม่อยู่',['cyan','thia','spiro']]],
- thr:[['สไปนีโทแรมเป็นซองเล็ก พอผสมถังเดียว',['imi','fip','spinS']],['สไปนีโทแรม 3 ซอง สลับอีมาเมกติน',['fip','emam',['spinS',3]]],['ขวดใหญ่กลุ่มใหม่ เหมาะเมื่อดื้อยาเดิม',['spinL','cyan','fipC']]],
- mea:[['ตัวพื้นฐาน 3 กลุ่ม',['carbS','imi','buprS']],['ขนาดใหญ่ขึ้น ใช้ได้หลายรอบ',['carbL','dino','bupr']],['ยี่ห้อดั้งเดิม และมีตัวดูดซึมขึ้นลง',['carbB','spiro','dino']]],
- mite:[['สลับ 3 กลุ่ม ใช้ไพริดาเบนซองเล็ก',['pyri','prop','hexyS']],['ตัวยาที่หน่วยงานเกษตรแนะนำในทุเรียน แต่โพรพาร์ไกต์ที่ขายเป็นคนละสูตร',['prop','ami','hexy']],['ใช้ออทุสแทนโพรพาร์ไกต์',['fenp','ami','hexy']]],
- worm:[['ตัวพื้นฐาน 3 กลุ่ม',['lamb','emam','carbS']],['เพิ่มสไปนีโทแรม 3 ซอง',['carbL','emam',['spinS',3]]],['กลุ่มใหม่ 2 ตัวสลับตัวพื้นฐาน',['spinL','cyan','lamb']]],
- hop:[['ตัวพื้นฐาน 3 กลุ่ม',['lamb','imi','fip']],['มีบูโพรเฟซินคุมไข่และตัวอ่อน',['bupr','thia','fip']],['มีตัวดูดซึมขึ้นลง',['spiro','thia','fipC']]]};
+/* 3 ตัวเลือกต่อโรค ถูก กลาง แพง คนละกลุ่มยากัน จึงสลับกันได้เสมอ (ใบติดยังไม่มีราคา จึงใส่เป็นชื่อยา) */
+const PICK={phy:['metaS','fose','cym'],fus:['manc','cben','proc'],leaf:['hexa','cophy','pent'],psy:['lamb','thia','cyan'],thr:['imi','fip','spinL'],mea:['carbS','bupr','spiro'],mite:['pyri','prop','ami'],worm:['lamb','emam','spinL'],hop:['lamb','bupr','spiro']};
 const PESTS=[
  {n:'รากเน่าโคนเน่า',a:'phy',c:'โรค ไฟทอป',s:'ใบปลายกิ่งซีด ไม่เป็นมัน เหี่ยวลู่แล้วเหลืองร่วง มีคราบน้ำหรือหยดสีน้ำตาลแดงบนเปลือก ถากแล้วเนื้อไม้เป็นสีน้ำตาล',d:['ระบายน้ำ อย่าให้ขังโคนต้น','ถากเปลือกส่วนที่เป็นโรคออกก่อนทาแผล ทาซ้ำทุก 7 วันจนแผลแห้ง','ล้างเครื่องมือก่อนใช้กับต้นอื่น']},
  {n:'กิ่งแห้ง',a:'fus',c:'โรค ฟิวซาเรียม',s:'ใบปลายกิ่งเหลืองและร่วง กิ่งแห้งเป็นช่วง มีเชื้อราสีขาวเป็นหย่อมบนกิ่ง มักสับสนกับโคนเน่า',d:['ตัดกิ่งเป็นโรคไปทำลายนอกแปลง','ถ้าไม่แน่ใจว่าเป็นฟิวซาเรียมหรือไฟทอปธอรา ให้ส่งตัวอย่างตรวจก่อน เพราะใช้ยาคนละชุด']},
@@ -448,8 +401,7 @@ const PESTS=[
  {n:'หนอนเจาะผล',a:'worm',c:'แมลง',s:'มีมูลและรังหนอนบนผล มีน้ำเยิ้ม มักพบตรงผลที่ชิดกัน',d:['เขี่ยตัวหนอนออก เก็บผลร่วงไปฝัง','ใช้กิ่งไม้คั่นผลที่ชิดกัน','ห่อผลตั้งแต่อายุ 6 สัปดาห์']}];
 
 let g={bloom:'',stage:1,dia:6,evap:4,...load('durian-garden',{})};
-let shop=load('durian-shop',[]),used=load('durian-used',null);
-if(!used){const d=new Date();d.setDate(d.getDate()-9);used=[{id:'hexa',at:iso(d),ex:true}]}
+let shop=load('durian-shop',[]),used=load('durian-used',[]).filter(u=>!u.ex);
 const name=id=>DRUG[id]?.n||'ปุ๋ย '+id,iname=x=>LIST[x.l]?`${LIST[x.l].n} ${LIST[x.l].q}`:name(x.id);
 const baht=n=>'฿'+n.toLocaleString('th-TH',{maximumFractionDigits:0}),num=n=>n.toLocaleString('th-TH');
 const lzUrl=l=>`https://www.lazada.co.th/products/pdp-i${LIST[l].i}.html`,find=n=>site=='sp'?`https://shopee.co.th/search?keyword=${encodeURIComponent(n)}`:`https://www.lazada.co.th/catalog/?q=${encodeURIComponent(n)}`;
@@ -457,18 +409,11 @@ const SITE=()=>site=='sp'?'Shopee':'Lazada',siteSeg=()=>`<div class="seg two2" r
 const LV={F:'FRAC',I:'IRAC'};
 const grp=id=>!DRUG[id]?'ปุ๋ย':DRUG[id].k=='B'?'ชีวภัณฑ์':`กลุ่ม ${DRUG[id].g.join(' + ')} (${LV[DRUG[id].k]})`;
 const inCat=(id,c)=>CAT[c].d.some(x=>x[0]==id);
-let cat=load('durian-cat','phy');if(!CAT[cat])cat='phy';
+let cat=load('durian-cat','phy');if(!CAT[cat])cat='phy';let probs=load('durian-probs',[]).filter(c=>CAT[c]);if(!probs.includes(cat))probs=[cat];
 let site=load('durian-site','lz')=='sp'?'sp':'lz';
-let sel=[],lastPick=load('durian-pick',null),plan0={gap:10,...load('durian-plan',{})};
-const newest=f=>used.filter(u=>DRUG[u.id]&&f(u.id)).sort((a,b)=>b.at.localeCompare(a.at)||used.indexOf(b)-used.indexOf(a))[0];
-const share=(a,b)=>DRUG[a].g.filter(x=>DRUG[b].g.includes(x));
-/* เทียบกับครั้งล่าสุดของยาชนิดเดียวกัน และครั้งล่าสุดที่ใช้กับโรค/แมลงเดียวกัน */
-function check(id,pick,c=cat){const d=DRUG[id];if(!d)return null;if(d.k=='B')return{ok:1,t:'ชีวภัณฑ์ ไม่นับกลุ่มดื้อยา'};
- const refs=[newest(x=>DRUG[x].k==d.k),CAT[c]&&inCat(id,c)?newest(x=>inCat(x,c)&&DRUG[x].k==d.k):null].filter(Boolean).map(u=>({id:u.id,at:u.at,w:'ที่ใช้เมื่อ'}));
- if(pick&&lastPick)for(const x of lastPick.ids)if(DRUG[x]?.k==d.k)refs.push({id:x,at:lastPick.at,w:'ที่เลือกไว้เมื่อ'});
- if(!refs.length)return{ok:1,t:'ยังไม่มีประวัติให้เทียบ'};let soft=0;
- for(const u of refs){const s=share(id,u.id),hard=s.filter(x=>x[0]!='M');if(hard.length)return{ok:0,t:`ซ้ำกลุ่ม ${hard.join(', ')} กับ${DRUG[u.id].n} ${u.w} ${th(u.at)}`};if(s.length)soft=1}
- return{ok:1,t:soft?'กลุ่มเดียวกัน แต่เสี่ยงดื้อยาต่ำ':'ไม่ซ้ำกลุ่มกับครั้งล่าสุด'}}
+/* สลับกลุ่มยา: ตัวที่ใช้รอบก่อนกับโรคเดียวกัน และตัวกลุ่มเดียวกัน เลือกไม่ได้จนกว่าจะใช้ตัวอื่นคั่นหนึ่งรอบ (กลุ่ม M เสี่ยงดื้อต่ำ ห้ามแค่ตัวเดิม) */
+const last=c=>used.findLast(u=>DRUG[u.id]&&DRUG[u.id].k!='B'&&(u.c?u.c==c:inCat(u.id,c)));
+function locked(id,c){const u=last(c);if(!u||DRUG[id].k=='B')return'';if(u.id==id)return'ใช้รอบก่อนแล้ว รอบนี้พัก';return DRUG[id].g.some(x=>x[0]!='M'&&DRUG[u.id].g.includes(x))?`กลุ่มเดียวกับ${name(u.id)}ที่ใช้รอบก่อน`:''}
 function auto(){if(!g.bloom)return null;const n=since(g.bloom);return n<-60?null:n<0?2:n<15?3:n<57?4:n<100?5:n<=150?6:0}
 function tree(i){
  const P=[[120,150,62],[180,112,74],[244,148,64],[180,166,80]],w=STAGES[i].water,dry=w&&w[1]==0;
@@ -500,65 +445,56 @@ function pests(){
  const q=$('q').value.trim();
  const hit=PESTS.map((p,i)=>[p,i]).filter(([p])=>!q||(p.n+p.s+p.c).includes(q));
  $('plist').innerHTML=hit.map(([p,i])=>`<details data-p="${i}" ${i==open||q&&hit.length==1?'open':''}><summary><b>${p.n}</b><span class="mute">${p.s}</span></summary>
-  <h3>ทำก่อนใช้ยา</h3><ul class="dot">${p.d.map(x=>`<li>${x}</li>`).join('')}</ul>${p.a?`<div class="act"><button class="main" data-cat="${p.a}">ดูยาและชุดหมุนเวียน ${CAT[p.a].n}</button></div>`:''}</details>`).join('')||'<p>ไม่พบอาการที่ค้น ลองใช้คำสั้นลง เช่น ใบ ผล ราก</p>'}
-/* หมุนลำดับในชุดให้ตัวแรกไม่ซ้ำกับครั้งล่าสุด */
-const turnSet=a=>{const u=newest(x=>inCat(x,cat)),k=u?a.indexOf(u.id)+1:0;for(let j=0;j<a.length;j++){const i=(k+j)%a.length,r=[...a.slice(i),...a.slice(0,i)];if(check(r[0]).ok)return r}return a};
-const parts=(c,t)=>BUY[c][t][1].map(x=>Array.isArray(x)?x:[x,1]);
+  <h3>ทำก่อนใช้ยา</h3><ul class="dot">${p.d.map(x=>`<li>${x}</li>`).join('')}</ul>${p.a?`<div class="act"><button class="main" data-cat="${p.a}">ดูยา${CAT[p.a].n}</button></div>`:''}</details>`).join('')||'<p>ไม่พบอาการที่ค้น ลองใช้คำสั้นลง เช่น ใบ ผล ราก</p>'}
 /* อัตราและปริมาณน้ำที่ขวดหรือซองนี้ผสมได้ คิดเฉพาะเมื่อมีอัตราต่อน้ำ 20 ลิตร */
-function dose(l,n){const o=LIST[l],r=o.x?o.rt?.[cat]||'อัตราตามฉลากของยี่ห้อนี้':CAT[cat].d.find(x=>x[0]==o.d)[1],m=r.match(/(\d+)(?:–(\d+))? (?:กรัม|มล\.) ต่อน้ำ 20 ลิตร/);
+function dose(l,n,c){const o=LIST[l],r=o.x?o.rt?.[c]||'อัตราตามฉลากของยี่ห้อนี้':CAT[c].d.find(x=>x[0]==o.d)[1],m=r.match(/(\d+)(?:–(\d+))? (?:กรัม|มล\.) ต่อน้ำ 20 ลิตร/);
  if(!m)return r;const f=k=>Math.floor(o.a*n/k*20),lo=f(+(m[2]||m[1])),hi=f(+m[1]);return`${r} ผสมน้ำได้ราว ${lo==hi?num(lo):num(lo)+'–'+num(hi)} ลิตร`}
+const item=k=>LIST[k]?{l:k,d:LIST[k].d}:{d:k},cost=x=>x.l?LIST[x.l].p:0;
+/* ชุด t: โรคละ 1 ตัว ตัวที่ต้องพักให้ใช้ตัวอื่นแทน ถ้าต้องพักทุกตัวก็ปิดทั้งชุด ยาที่ใช้ได้หลายโรคซื้อครั้งเดียว */
+function bundle(t){const buy=[],rest=[];for(const c of probs){const opts=PICK[c].map(item),x=opts[t],w=locked(x.d,c);if(w)rest.push({...x,c,w})}
+ const shut=rest.length==probs.length;if(!shut)for(const c of probs){const opts=PICK[c].map(item),x=locked(opts[t].d,c)?opts.find(y=>!locked(y.d,c)):opts[t],o=buy.find(y=>y.d==x.d);if(o)o.for.push(c);else buy.push({...x,for:[c]})}
+ return{buy,rest,shut}}
 function tiers(){
- $('buy').hidden=!BUY[cat];if(!BUY[cat])return;const lz=site=='lz';
- $('site').innerHTML=siteSeg();
+ const lz=site=='lz';$('site').innerHTML=siteSeg();
  $('sitenote').textContent=lz?`ราคาจากหน้าค้นหา Lazada วันที่ ${PDATE} ยังไม่รวมค่าส่ง ราคาจริงดูที่หน้าร้านอีกครั้ง`:'ยังไม่มีราคา Shopee เพราะเว็บให้เข้าสู่ระบบก่อนจึงจะดูได้ ชุดยาเหมือนกัน แต่ต้องค้นและเทียบราคาเอง';
- $('tiers').innerHTML=BUY[cat].map(([why],t)=>{const ps=parts(cat,t),ord=turnSet(ps.map(([l])=>LIST[l].d)),its=ord.map(d=>ps.find(([l])=>LIST[l].d==d)),sum=ps.reduce((a,[l,n])=>a+LIST[l].p*n,0),
-   on=ps.every(([l])=>shop.some(x=>x.l==l&&!x.done&&x.sets?.includes(cat)));
-  return`<div class="tier"><h3>${TIER[t]}</h3><p class="t">${lz?baht(sum):its.length+' ตัว'}</p><p>${why}</p><ol>${its.map(([l,n],j)=>{const o=LIST[l];return`<li><span class="no">${j+1}</span><div><b>${o.n}</b><span>${o.q}${n>1?` × ${n}`:''}${lz?` <strong>${baht(o.p*n)}</strong>`:''}</span><span class="mute">${grp(o.d)}</span><span class="mute">${dose(l,n)}</span>${lz?`<span class="mute">ขายแล้ว ${num(o.s)} ชิ้น รีวิว ${num(o.r)}${o.r<50?' (รีวิวยังน้อย)':''}</span>`:''}<a href="${lz?lzUrl(l):find(o.n)}" target="_blank" rel="noopener">${lz?'ดูที่ร้านใน Lazada':'ค้นใน Shopee'}</a></div></li>`}).join('')}</ol>${check(ord[0]).ok?'<p class="good">เริ่มจากตัวที่ 1 ไม่ซ้ำกลุ่มกับครั้งล่าสุด</p>':'<p class="bad">ทุกตัวในชุดนี้ซ้ำกลุ่มกับครั้งล่าสุด</p>'}<button class="main" data-tier="${t}" ${on?'disabled':''}>${on?'อยู่ในรายการซื้อแล้ว':'หยิบทั้งชุด'}</button></div>`}).join('')}
-function takeSet(t){
- for(const x of shop)if(x.sets&&!x.done)x.sets=x.sets.filter(c=>c!=cat);
- shop=shop.filter(x=>!x.sets||x.done||x.sets.length);
- for(const[l,n]of parts(cat,t)){const o=shop.find(x=>x.l==l&&!x.done);if(o){o.n=Math.max(o.n||1,n);o.sets.push(cat)}else shop.push({id:LIST[l].d,cat,l,n,sets:[cat]})}
- say(`หยิบชุด${TIER[t]}แล้ว ${parts(cat,t).length} ตัว`);all()}
-const after=(s,n)=>{const d=day(s);d.setDate(d.getDate()+n);return iso(d)};
+ const was=probs.map(c=>[c,last(c)]).filter(x=>x[1]);
+ $('round').innerHTML=was.length?was.map(([c,u])=>`<p><b>รอบก่อน ${CAT[c].n}:</b> ${name(u.id)} (${th(u.at)})</p>`).join('')+(used.at(-1).r&&used.at(-1).at==iso(new Date())&&probs.includes(used.at(-1).c)?'<button id="undo">ยกเลิกที่เพิ่งเลือก</button>':''):'';
+ const line=(x,cs,off)=>{const o=LIST[x.l],tip=CAT[cs[0]].d.find(y=>y[0]==x.d)?.[3];return`<li class="${off?'off':''}"><div><span class="gr">${cs.map(f=>CAT[f].n).join(' + ')}</span><b>${o?o.n:name(x.d)}</b><span>${o?o.q+(lz?` <strong>${baht(o.p)}</strong>`:''):'ยังไม่มีราคา'}</span>${off?`<span>${off}</span>`:cs.map(f=>`<span class="mute">${cs.length>1?CAT[f].n+': ':''}${o?dose(x.l,1,f):CAT[f].d.find(y=>y[0]==x.d)[1]}</span>`).join('')+(tip?`<span class="mute">${tip}</span>`:'')+(o&&lz?`<span class="mute">ขายแล้ว ${num(o.s)} ชิ้น รีวิว ${num(o.r)}${o.r<50?' (รีวิวยังน้อย)':''}</span>`:'')+`<a href="${o&&lz?lzUrl(x.l):find(o?o.n:name(x.d))}" target="_blank" rel="noopener">${o&&lz?'ดูที่ร้านใน Lazada':'ค้นใน '+SITE()}</a>`}</div></li>`};
+ $('tiers').innerHTML=TIER.map((nm,t)=>{const{buy,rest,shut}=bundle(t),sum=buy.reduce((a,x)=>a+cost(x),0),non=buy.filter(x=>!x.l).length;
+  return`<div class="tier"><h3>${nm}</h3>${shut?'':`<p class="t">${lz&&sum?baht(sum):buy.length+' ตัว'}</p>${lz&&sum&&non?`<p class="mute">ยังไม่รวม ${non} ตัวที่ไม่มีราคา</p>`:''}`}<ol>${rest.map(x=>line(x,[x.c],shut?x.w:x.w+' ใช้ตัวอื่นในชุดนี้แทนให้แล้ว')).join('')+buy.map(x=>line(x,x.for)).join('')}</ol><button class="main" data-tier="${t}" ${shut?'disabled':''}>${shut?'รอบนี้พักก่อน':buy.length>1?`เลือกชุดนี้ ${buy.length} ตัว`:'เลือกตัวนี้'}</button></div>`}).join('')}
+/* เลือก = ใช้รอบนี้: ลงประวัติและใส่รายการซื้อในครั้งเดียว */
+function take(its){const r=Date.now(),at=iso(new Date());
+ for(const x of its){const o=shop.find(y=>!y.done&&y.id==x.d&&y.l==x.l);if(o)o.sets=[...new Set([...o.sets||[],...x.for])];else shop.push({id:x.d,cat:x.for[0],l:x.l,sets:[...x.for],r});for(const c of x.for)used.push({id:x.d,at,c,r})}
+ say(`เลือกแล้ว ${its.length} ตัว อยู่ในหน้าซื้อ รอบหน้าแอปจะให้พักตัวนี้`);all()}
+function undo(){const r=used.at(-1)?.r;if(!r)return;used=used.filter(u=>u.r!=r);shop=shop.filter(x=>x.r!=r||x.done);say('ยกเลิกแล้ว');all()}
 function drugs(){
- const c=CAT[cat],u=newest(x=>inCat(x,cat));
- $('cats').innerHTML=Object.entries(CAT).map(([k,x])=>`<button data-cat="${k}" aria-pressed="${k==cat}">${x.n}</button>`).join('');
+ const c=CAT[cat];
+ $('cats').innerHTML=Object.entries(CAT).map(([k,x])=>`<button data-prob="${k}" aria-pressed="${probs.includes(k)}">${x.n}</button>`).join('');
+ $('focus').innerHTML=probs.length>1?probs.map(k=>`<button data-focus="${k}" aria-pressed="${k==cat}">${CAT[k].n}</button>`).join(''):'';
  $('cname').textContent=c.t;$('cnote').textContent=c.note;
- $('clast').textContent=u?`ใช้ล่าสุด: ${name(u.id)} ${grp(u.id)} เมื่อ ${th(u.at)}${u.ex?' (ตัวอย่าง)':''}`:'ยังไม่เคยบันทึกยาสำหรับเรื่องนี้';
- $('dlist').innerHTML=c.d.map(([id,r,e,x],i)=>{const k=check(id,1),on=sel.includes(id);return`<div class="opt ${on?'on':''}"><span class="no">${i+1}</span><div><b>${name(id)}</b><span class="gr">${grp(id)}</span><span>${r}</span>${x?`<span>${x}</span>`:''}<span class="mute">${EV[e]}</span><span class="${k.ok?'good':'bad'}">${k.t}</span><div class="act"><button data-sel="${id}" aria-pressed="${on}" class="${on?'main':''}">${on?'เลือกแล้ว':'เลือกตัวนี้'}</button><button data-use="${id}">บันทึกว่าใช้วันนี้</button></div></div></div>`}).join('');
- tiers();
- const gap=Math.min(30,Math.max(5,+plan0.gap||10));
- $('sets').innerHTML=c.s.map(([n,a],i)=>{const r=turnSet(a);return`<div class="set"><b>ชุด ${i+1}: ${n}</b><ol>${r.map((id,j)=>`<li><span class="no">${j+1}</span><div><b>${name(id)}</b><span class="mute">${grp(id)} ฉีด ${th(after($('sdate').value||iso(new Date()),j*gap))}</span>${j?'':`<button data-use="${id}" style="display:block;margin-top:6px">บันทึกว่าใช้วันนี้</button>`}</div></li>`).join('')}</ol>${check(r[0]).ok?'':'<p class="bad">ทุกตัวในชุดนี้ซ้ำกลุ่มกับครั้งล่าสุด เลือกชุดอื่นก่อน</p>'}<div class="act"><button data-set="${i}">เพิ่มทั้งชุดในรายการซื้อ</button></div></div>`}).join('');
- bar()}
-function bar(){
- $('pickbar').hidden=!sel.length;if(!sel.length)return;
- const msg=[];
- for(const id of sel){const k=check(id,1);if(!k.ok){const alt=CAT[cat].d.map(x=>x[0]).find(x=>!sel.includes(x)&&DRUG[x].k!='B'&&check(x,1).ok&&sel.every(y=>y==id||!share(x,y).length));msg.push(`<p class="bad">เตือน: ${name(id)} ${k.t}</p>`+(alt?`<div class="act" style="margin-bottom:6px"><button data-swap="${id}" data-to="${alt}">เปลี่ยนเป็น ${name(alt)} ${grp(alt)}</button></div>`:''))}}
- for(let i=0;i<sel.length;i++)for(let j=i+1;j<sel.length;j++){const s=share(sel[i],sel[j]).filter(x=>x[0]!='M');if(s.length)msg.push(`<p class="bad">เตือน: ${name(sel[i])} กับ ${name(sel[j])} เป็นกลุ่ม ${s.join(', ')} เหมือนกัน ใช้สลับกันไม่ช่วยลดการดื้อยา</p>`)}
- $('pickmsg').innerHTML=`<p><b>เลือก ${sel.length} ตัว:</b> ${sel.map(name).join(', ')}</p>`+(msg.join('')||'<p class="good">ไม่ซ้ำกลุ่มกับประวัติล่าสุด</p>');
- $('pickok').textContent=msg.length?'เพิ่มทั้งที่ซ้ำกลุ่ม':'เพิ่มในรายการซื้อ'}
+ $('dlist').innerHTML=c.d.map(([id,r,e,x],i)=>{const w=locked(id,cat),l=cheap(id);return`<div class="opt ${w?'off':''}"><span class="no">${i+1}</span><div><b>${name(id)}</b><span class="gr">${grp(id)}</span><span>${r}</span>${x?`<span>${x}</span>`:''}<span class="mute">${EV[e]}${l&&site=='lz'?` เริ่ม ${baht(LIST[l].p)} (${LIST[l].q})`:''}</span><div class="act"><button data-take="${id}" ${w?'disabled':''}>${w||'เลือกตัวนี้'}</button></div></div></div>`}).join('');
+ tiers()}
+const cheap=id=>Object.keys(LIST).filter(k=>LIST[k].d==id).sort((a,b)=>LIST[a].p-LIST[b].p)[0];
 function store(){
  const lz=site=='lz',left=shop.filter(x=>!x.done),pr=left.filter(x=>LIST[x.l]);
  $('shopsite').innerHTML=siteSeg();
  $('total').innerHTML=!left.length?'':lz&&pr.length?`<p class="t">${baht(pr.reduce((a,x)=>a+LIST[x.l].p*(x.n||1),0))}</p><p class="mute">รวม ${pr.length} รายการที่มีราคา ณ ${PDATE}${pr.length<left.length?` อีก ${left.length-pr.length} รายการยังไม่มีราคา`:''} ยังไม่รวมค่าส่ง ซึ่งคิดแยกแต่ละร้าน</p>`:lz?'':'<p class="mute">ยังไม่มีราคา Shopee ในแอป ปุ่มด้านล่างจะเปิดหน้าค้นหาให้</p>';
- $('basket').innerHTML=shop.map((x,i)=>{const c=check(x.id,0,x.cat||''),o=lz&&LIST[x.l];return`<div class="drug ${x.done?'done':''}"><b>${esc(iname(x))}${x.n>1?` × ${+x.n}`:''}</b><span class="tag">${esc(grp(x.id))}${x.sets?.length?' สำหรับ'+x.sets.map(k=>CAT[k]?.n).join(', '):''}</span>${c?`<span class="${c.ok?'good':'bad'}">${c.t}</span>`:''}<div class="act"><a class="shop ${lz?'lz':''}" href="${o?lzUrl(x.l):find(LIST[x.l]?.n||name(x.id))}" target="_blank" rel="noopener">${o?`เปิดใน Lazada ${baht(o.p*(x.n||1))}`:'ค้นใน '+SITE()}</a></div><div class="act"><button data-done="${i}">${x.done?'ยังไม่ได้ซื้อ':'ซื้อแล้ว'}</button><button data-use="${esc(x.id)}" data-c="${esc(x.cat||'')}">ใช้วันนี้</button><button data-del="${i}">เอาออก</button></div></div>`}).join('')||'<p>ยังไม่มีของในรายการ เริ่มจากหน้ายา แล้วหยิบชุดที่ต้องการ</p>';
+ $('basket').innerHTML=shop.map((x,i)=>{const o=lz&&LIST[x.l];return`<div class="drug ${x.done?'done':''}"><b>${esc(iname(x))}${x.n>1?` × ${+x.n}`:''}</b><span class="tag">${esc(grp(x.id))}${x.sets?.length?' สำหรับ'+x.sets.map(k=>CAT[k]?.n).join(', '):''}</span><div class="act"><a class="shop ${lz?'lz':''}" href="${o?lzUrl(x.l):find(LIST[x.l]?.n||name(x.id))}" target="_blank" rel="noopener">${o?`เปิดใน Lazada ${baht(o.p*(x.n||1))}`:'ค้นใน '+SITE()}</a></div><div class="act"><button data-done="${i}">${x.done?'ยังไม่ได้ซื้อ':'ซื้อแล้ว'}</button><button data-del="${i}">เอาออก</button></div></div>`}).join('')||'<p>ยังไม่มีของในรายการ เริ่มจากหน้ายา แล้วหยิบชุดที่ต้องการ</p>';
  $('count').textContent=shop.filter(x=>!x.done).length||'';
- $('hist').innerHTML=used.map((u,i)=>[u,i]).sort((a,b)=>b[0].at.localeCompare(a[0].at)).map(([u,i])=>`<li><div><b>${esc(name(u.id))}</b><span class="mute">${esc(th(u.at))} ${esc(grp(u.id))}${u.ex?' (ตัวอย่าง)':''}</span></div><button data-rm="${i}" aria-label="ลบ ${esc(name(u.id))}">ลบ</button></li>`).join('')||'<li class="mute">ยังไม่มีประวัติ</li>'}
-function all(){keep('durian-garden',g);keep('durian-site',site);keep('durian-shop',shop);keep('durian-used',used);keep('durian-cat',cat);keep('durian-pick',lastPick);care();pests();drugs();store()}
+ $('hist').innerHTML=used.map((u,i)=>[u,i]).reverse().map(([u,i])=>`<li><div><b>${esc(name(u.id))}</b><span class="mute">${esc(th(u.at))} ${CAT[u.c]?CAT[u.c].n:''} ${esc(grp(u.id))}</span></div><button data-rm="${i}" aria-label="ลบ ${esc(name(u.id))}">ลบ</button></li>`).join('')||'<li class="mute">ยังไม่มีประวัติ</li>'}
+function all(){keep('durian-garden',g);keep('durian-site',site);keep('durian-shop',shop);keep('durian-used',used);keep('durian-cat',cat);keep('durian-probs',probs);care();pests();drugs();store()}
 $('pick').innerHTML=FERT.map(i=>`<option value="${i}">ปุ๋ย ${i}</option>`).join('');
-$('sdate').value=iso(new Date());$('gap').value=plan0.gap;
-$('sdate').oninput=drugs;$('gap').oninput=()=>{plan0.gap=$('gap').value;keep('durian-plan',plan0);drugs()};
 let tm;const say=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,3500)};
-const use=(id,at,k)=>{const c=check(id,0,k);used=used.filter(u=>!u.ex);used.push({id,at});say(`บันทึก ${name(id)} แล้ว`+(c&&!c.ok?' ครั้งนี้ซ้ำกลุ่มเดิม ครั้งหน้าควรเปลี่ยนกลุ่ม':''));all()};
 const add=id=>{if(!shop.some(x=>x.id==id)){shop.push({id});say(`เพิ่ม ${name(id)} ในรายการซื้อแล้ว`)}all()};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.cat){cat=d.cat;sel=[];all();if(location.hash!='#drugs')location.hash='drugs'}
+ if(d.prob){const k=d.prob;if(!probs.includes(k)){probs.push(k);cat=k}else if(probs.length>1){probs=probs.filter(x=>x!=k);if(cat==k)cat=probs[0]}else say('ต้องเลือกอย่างน้อย 1 อย่าง');all()}
+ else if(d.focus){cat=d.focus;all()}
+ else if(d.cat){cat=d.cat;probs=[cat];all();if(location.hash!='#drugs')location.hash='drugs'}
  else if(d.site){site=d.site;all()}
- else if(d.tier)takeSet(+d.tier);
- else if(d.sel){sel=sel.includes(d.sel)?sel.filter(x=>x!=d.sel):[...sel,d.sel];drugs()}
- else if(d.swap){sel=sel.map(x=>x==d.swap?d.to:x);drugs()}
- else if(d.set){for(const id of CAT[cat].s[+d.set][1])if(!shop.some(x=>x.id==id))shop.push({id,cat});say('เพิ่มทั้งชุดในรายการซื้อแล้ว');all()}
- else if(d.add)add(d.add);else if(d.use)use(d.use,iso(new Date()),d.c??cat);
+ else if(d.tier)take(bundle(+d.tier).buy);
+ else if(d.take)take([{l:cheap(d.take),d:d.take,for:[cat]}]);
+ else if(b.id=='undo')undo();
+ else if(d.add)add(d.add);
  else if(d.done!=null){shop[+d.done].done=!shop[+d.done].done;all()}
  else if(d.del!=null){shop.splice(+d.del,1);all()}
  else if(d.rm!=null){used.splice(+d.rm,1);all()}});
@@ -567,8 +503,6 @@ $('plist').addEventListener('toggle',e=>{const i=+e.target.dataset.p;if(e.target
 $('q').oninput=pests;
 for(const[id,k]of[['gbloom','bloom'],['dia','dia'],['evap','evap']]){$(id).value=g[k];$(id).addEventListener('input',()=>{g[k]=$(id).value;keep('durian-garden',g);care()})}
 $('padd').onclick=()=>add($('pick').value);
-$('pickok').onclick=()=>{for(const id of sel)if(!shop.some(x=>x.id==id))shop.push({id,cat});lastPick={ids:sel,at:iso(new Date())};say(`เพิ่ม ${sel.length} ตัวในรายการซื้อแล้ว`);sel=[];all()};
-$('pickno').onclick=()=>{sel=[];drugs()};
 $('copy').onclick=async()=>{const t=shop.filter(x=>!x.done).map(x=>'- '+iname(x)+(x.n>1?' × '+x.n:'')+(site=='lz'&&LIST[x.l]?` ${baht(LIST[x.l].p*(x.n||1))} ${lzUrl(x.l)}`:'')).join('\n');if(!t)return say('ไม่มีของที่ต้องซื้อ');if(window.DurianApp){DurianApp.copy(t);return say('คัดลอกรายการแล้ว')}try{await navigator.clipboard.writeText(t);say('คัดลอกรายการแล้ว')}catch{say('คัดลอกไม่ได้ในหน้านี้')}};
 const VIEWS=['care','pests','drugs','shop','ripe'];
 const route=()=>{const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'care';for(const x of VIEWS)$('v-'+x).hidden=x!=v;document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
