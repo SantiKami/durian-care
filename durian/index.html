@@ -67,9 +67,10 @@ button:disabled{opacity:.6;cursor:default}
 .grp{padding:16px 0 4px}.grp h2{margin:0 0 4px}.grp h2 .mute{font:400 15px Sarabun,Tahoma,sans-serif}
 .row{display:grid;grid-template-columns:minmax(0,1fr) 52px;border-top:1px solid var(--line)}.row>a{display:grid;place-items:center;font-size:15px;min-height:48px}
 .pickb{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:start;text-align:left;border:0;background:none;border-radius:0;padding:11px 8px 11px 6px;font:inherit;line-height:1.4}
-.pickb i{width:24px;height:24px;border:2px solid var(--mute);border-radius:50%;margin-top:1px}.row.on{background:var(--soft)}.row.on i{background:var(--go);border-color:var(--go);box-shadow:inset 0 0 0 4px var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:3px}.tags i{font-style:normal;font-size:14px;line-height:1.5;border:1px solid var(--mute);border-radius:6px;padding:0 7px}.tags .hz{border-color:light-dark(#a63d12,#ffa27a);color:light-dark(#a63d12,#ffa27a)}
+.pickb>i{width:24px;height:24px;border:2px solid var(--mute);border-radius:50%;margin-top:1px}.row.on{background:var(--soft)}.row.on .pickb>i{background:var(--go);border-color:var(--go);box-shadow:inset 0 0 0 4px var(--soft)}
 .nm{display:grid;gap:0;line-height:1.35}.nm b,.pr b{font-size:17px}.pr{display:grid;text-align:right;white-space:nowrap}.was{color:light-dark(#8a4b00,#ffc46b);font-size:15px}
-.pickb:disabled{opacity:1;color:var(--mute);cursor:default}.row.off b{font-weight:400}.row.off i{border-style:dashed}
+.pickb:disabled{opacity:1;color:var(--mute);cursor:default}.row.off b{font-weight:400}.row.off .pickb>i{border-style:dashed}
 .lit{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:2px 12px;align-items:center;margin:0 0 6px}.lit label{margin:0}.lit .mute{grid-column:1/-1}.hl{display:block}
 #bar{position:sticky;bottom:0;display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--bg);border-top:2px solid var(--go);padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:4}#sum b{display:block;font:500 20px Mitr,Tahoma,sans-serif}#sum span{color:var(--mute);font-size:15px}#bar button{min-width:130px}
 .grp{scroll-margin-top:56px}nav a{font-size:15px}.two2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:340px}
@@ -97,7 +98,7 @@ button:disabled{opacity:.6;cursor:default}
 <div class="lit"><label for="liters2">น้ำยาทั้งหมดของชุดนี้ (ลิตร)</label><input id="liters2" type="number" min="20" step="100" inputmode="numeric"><span class="mute">2,400 = พ่น 3 ครั้ง ครั้งละ 4 ถัง ถังละ 200 ลิตร</span></div>
 <button id="undo" hidden>ยกเลิกชุดที่เพิ่งทำ</button>
 <div id="dlist"></div>
-<p class="warn">พ่นช่วงดอกตูม ก่อนดอกบานราว 1 สัปดาห์ และงดวันที่ดอกบาน ตัวที่ไม่มีป้ายเรื่องผึ้งคือยังไม่พบข้อมูล ผสมชนิดผงและเกล็ดก่อน แล้วค่อยเติมชนิดน้ำ ลองผสมในขวดใสก่อน ถ้าตกตะกอนหรือจับก้อนอย่าพ่น ยังไม่พบผลทดสอบที่ผสมครบทั้งชุดในถังเดียว จึงควรลองกับกิ่งเดียวก่อน</p>
+<p class="warn">พ่นช่วงดอกตูม ก่อนดอกบานราว 1 สัปดาห์ และงดวันที่ดอกบาน ตัวที่ไม่มีข้อความเรื่องผึ้งคือยังไม่พบข้อมูล ป้าย “ยาอันตราย (PAN)” คือมีสารอยู่ใน<a href="https://www.pan-uk.org/site/wp-content/uploads/PAN_HHP_List_2024.pdf">บัญชียาอันตรายสูงของ PAN</a> ซึ่งไม่ใช่รายการห้ามใช้ของไทย ผสมชนิดผงและเกล็ดก่อน แล้วค่อยเติมชนิดน้ำ ลองผสมในขวดใสก่อน ถ้าตกตะกอนหรือจับก้อนอย่าพ่น ยังไม่พบผลทดสอบที่ผสมครบทั้งชุดในถังเดียว จึงควรลองกับกิ่งเดียวก่อน</p>
 <p class="mute">ราคาโดยประมาณ ณ 29 ธ.ค. 2569 จากร้าน KLANGYAKASET และผลค้นหาบนเว็บ ดูราคาจริงที่ร้านอีกครั้ง</p>
 <details><summary>ประวัติชุดที่เคยเลือก</summary><ul id="hist"></ul></details>
 <div id="bar" hidden><div id="sum"></div><button id="take" class="main">ทำเป็นชุด</button></div></main></div>
@@ -127,7 +128,7 @@ button:disabled{opacity:.6;cursor:default}
 <section><h2>ลูกที่ตรวจแล้ว</h2><ul id="log"></ul></section>
 </div></main></div>
 <footer><div class="wrap mute"><div id="appver" class="act" style="margin:0 0 12px;align-items:center" hidden><span></span><button>เช็กอัปเดต</button></div><p>ก่อนใช้ยาให้ยึดฉลากเป็นหลัก ใส่ชุดป้องกัน และเว้นระยะก่อนเก็บเกี่ยว ถ้าไม่แน่ใจว่าเป็นโรคอะไร ให้ถามสำนักงานเกษตรอำเภอก่อนพ่น</p><p>ผลแก่เป็นการประเมินเบื้องต้น ไม่ใช่ใบรับรอง ถ้าตัดขายเป็นล็อต ให้สุ่มลูกมาตรวจน้ำหนักเนื้อแห้งก่อน</p>
-<p>ที่มา: เปอร์เซ็นต์ความแก่ของหมอนทองจาก<a href="https://agris.fao.org/search/en/records/6472472c53aa8c89630498cc">งานวิจัยปี 2003 (บทคัดย่อ)</a> ส่วนพันธุ์อื่นและเลขนอกช่วง 106–120 วันเป็นการประมาณของแอป, อายุเก็บเกี่ยวและลักษณะผลแก่จาก<a href="https://www.phtnet.org/research/download/pdf/rb1522t.pdf">เอกสารทุเรียนของ PHTNet</a>, หมอนทอง 114 วันจาก<a href="https://www.phtnet.org/wp-content/uploads/2023/08/durian.pdf">งานวิจัยที่จันทบุรี</a>, เกณฑ์เนื้อแห้งตาม มกษ. 3-2567 จากรายงานข่าว, ปุ๋ยจาก<a href="https://ebook.lib.ku.ac.th/ebook27/ebook/20200042/files/basic-html/page165.html">เอกสารมหาวิทยาลัยเกษตรศาสตร์</a>, น้ำจาก<a href="https://www.gotoknow.org/posts/660473">บทความคำนวณน้ำทุเรียน</a>และ<a href="https://www.dailynews.co.th/news/3928612/">คำแนะนำกรมวิชาการเกษตร</a>, ความเสี่ยงดื้อยาของกลุ่มยาโรคพืชจาก<a href="https://www.frac.info/media/ljsi3qrv/frac-code-list-2025.pdf">FRAC 2025</a> ผลต่อผึ้งจาก<a href="https://ipm.ucanr.edu/agriculture/citrus/mandatory-intervals-between-application-reentry-and-harvest-and-hazards-to-bees/">UC IPM</a> อัตรายาเพลี้ยจักจั่นและไรในทุเรียนจาก<a href="http://hort.ezathai.org/?p=2749">ฐานข้อมูลพืชสวน</a> โอไม้ท์จาก<a href="http://ecommerce.sotus.co.th/site/index.php?route=product/product&product_id=97">โซตัส</a> แมลงดื้อไพมีโทรซีนในข้าวจาก<a href="https://irac-online.org/pests/sogatella-furcifera">IRAC</a> แคปแทนจาก<a href="https://esanbanna.com/%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9C%E0%B8%A5%E0%B8%B4%E0%B8%95%E0%B8%97%E0%B8%B8%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%99%E0%B8%AD%E0%B8%81%E0%B8%A4%E0%B8%94%E0%B8%B9/">บทความทุเรียนนอกฤดู</a> อัตราของตัวอื่นมาจากหน้าร้านหรือผู้ผลิต</p></div></footer>
+<p>ที่มา: เปอร์เซ็นต์ความแก่ของหมอนทองจาก<a href="https://agris.fao.org/search/en/records/6472472c53aa8c89630498cc">งานวิจัยปี 2003 (บทคัดย่อ)</a> ส่วนพันธุ์อื่นและเลขนอกช่วง 106–120 วันเป็นการประมาณของแอป, อายุเก็บเกี่ยวและลักษณะผลแก่จาก<a href="https://www.phtnet.org/research/download/pdf/rb1522t.pdf">เอกสารทุเรียนของ PHTNet</a>, หมอนทอง 114 วันจาก<a href="https://www.phtnet.org/wp-content/uploads/2023/08/durian.pdf">งานวิจัยที่จันทบุรี</a>, เกณฑ์เนื้อแห้งตาม มกษ. 3-2567 จากรายงานข่าว, ปุ๋ยจาก<a href="https://ebook.lib.ku.ac.th/ebook27/ebook/20200042/files/basic-html/page165.html">เอกสารมหาวิทยาลัยเกษตรศาสตร์</a>, น้ำจาก<a href="https://www.gotoknow.org/posts/660473">บทความคำนวณน้ำทุเรียน</a>และ<a href="https://www.dailynews.co.th/news/3928612/">คำแนะนำกรมวิชาการเกษตร</a>, ความเสี่ยงดื้อยาของกลุ่มยาโรคพืชจาก<a href="https://www.frac.info/media/ljsi3qrv/frac-code-list-2025.pdf">FRAC 2025</a> ผลต่อผึ้งจาก<a href="https://ipm.ucanr.edu/agriculture/citrus/mandatory-intervals-between-application-reentry-and-harvest-and-hazards-to-bees/">UC IPM</a> อัตรายาเพลี้ยจักจั่นและไรในทุเรียนจาก<a href="http://hort.ezathai.org/?p=2749">ฐานข้อมูลพืชสวน</a> โอไม้ท์จาก<a href="http://ecommerce.sotus.co.th/site/index.php?route=product/product&product_id=97">โซตัส</a> แมลงดื้อไพมีโทรซีนในข้าวจาก<a href="https://irac-online.org/pests/sogatella-furcifera">IRAC</a> แคปแทนจาก<a href="https://esanbanna.com/%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9C%E0%B8%A5%E0%B8%B4%E0%B8%95%E0%B8%97%E0%B8%B8%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%99%E0%B8%AD%E0%B8%81%E0%B8%A4%E0%B8%94%E0%B8%B9/">บทความทุเรียนนอกฤดู</a> ไซอีโนไพราเฟนจาก<a href="https://www.syngenta.co.th/kunoichi">ซินเจนทา</a> เฟนไพรอกซิเมตจาก<a href="https://www.thaionchemical.co.th/product/product_detail/1/2/49">ไทยออน</a> อัตราของตัวอื่นมาจากหน้าร้านหรือผู้ผลิต</p></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -316,24 +317,30 @@ const STAGES=[
  {n:'ก่อนตัด',t:'ใกล้เก็บเกี่ยว',water:[60,60],w:'ลดน้ำช่วง 2 สัปดาห์ก่อนตัด',f:'0-0-50 ประมาณ 1 กก. ต่อต้น ก่อนผลแก่',buy:['0-0-50'],d:['หยุดพ่นยาตามระยะบนฉลากของแต่ละตัว','ตรวจความแก่ที่หน้า “ผลแก่” ก่อนตัด']}];
 const FERT=['9-25-25','12-12-17','0-0-50','13-0-45'];
 /* ยา 1 แถว = 1 สินค้า: g กลุ่ม FRAC/IRAC, r อัตรา [ต่ำ,สูง] ต่อน้ำ 20 ลิตร, a ขนาด, u หน่วย, p ราคา (null = ยังไม่รู้), i รหัสสินค้า Lazada หรือ s คำค้น
-   bee 1 เบากับผึ้ง 2 พ่นก่อนดอกบานเท่านั้น 0 ไม่พบข้อมูล, gap = ใช้คั่นรอบเท่านั้น เพราะมีรายงานดื้อยา */
+   bee 1 เบากับผึ้ง 2 พ่นก่อนดอกบานเท่านั้น 0 ไม่พบข้อมูล, h ยาเดี่ยวที่ดื้อง่าย, w มีสารในบัญชี PAN HHP 2024, r null = ไม่พบอัตราสำหรับทุเรียน */
 const DRUG={
  pm:{n:'ไพธอรา',q:'1 กก.',a:1000,u:'กรัม',c:'โพรพาโมคาร์บ + เมทาแลกซิล 10%+15% WP',k:'FRAC',g:['28','4'],r:[40,50],p:300,s:'KLANGYAKASET ไพธอรา โพรพาโมคาร์บ เมทาแลกซิล',bee:0},
- dp:{n:'โกลเรน',q:'1 กก.',a:1000,u:'กรัม',c:'ไดเมโทมอร์ฟ + ไพราโคลสโตรบิน 12%+6.7% WG',k:'FRAC',g:['40','11'],r:[20,30],p:null,i:5926364508,bee:0},
+ dp:{n:'โกลเรน',q:'1 กก.',a:1000,u:'กรัม',c:'ไดเมโทมอร์ฟ + ไพราโคลสโตรบิน 12%+6.7% WG',k:'FRAC',g:['40','11'],r:[20,30],p:null,i:5926364508,bee:0,w:1},
  ad:{n:'ไดติว่า',q:'500 มล.',a:500,u:'มล.',c:'อะซอกซีสโตรบิน + ไดฟีโนโคนาโซล 20%+12.5% SC',k:'FRAC',g:['11','3'],r:[20,20],p:440,i:4224126358,bee:0},
- tt:{n:'ไตรฟลอกซีสโตรบิน + ทีบูโคนาโซล',q:'250 กรัม',a:250,u:'กรัม',c:'25%+50% WG สูตรเดียวกับนาติโว',k:'FRAC',g:['11','3'],r:[10,10],p:525,i:5331379862,bee:0},
- cap:{n:'แคปแทน 50',q:'1 กก.',a:1000,u:'กรัม',c:'แคปแทน 50% WP',k:'FRAC',g:['M04'],r:[30,40],p:null,s:'แคปแทน 50% WP 1 กก.',bee:0,t:'ยังไม่พบผลทดสอบกับฟิวซาเรียมทุเรียน'},
+ tt:{n:'ไตรฟลอกซีสโตรบิน + ทีบูโคนาโซล',q:'250 กรัม',a:250,u:'กรัม',c:'25%+50% WG สูตรเดียวกับนาติโว',k:'FRAC',g:['11','3'],r:[10,10],p:525,i:5331379862,bee:0,w:1},
+ cap:{n:'แคปแทน 50',q:'1 กก.',a:1000,u:'กรัม',c:'แคปแทน 50% WP',k:'FRAC',g:['M04'],r:[30,40],p:null,s:'แคปแทน 50% WP 1 กก.',bee:0,w:1,t:'ยังไม่พบผลทดสอบกับฟิวซาเรียมทุเรียน'},
  flo:{n:'คามิโด้',q:'100 กรัม',a:100,u:'กรัม',c:'ฟลอนิคามิด 50% WG',k:'IRAC',g:['29'],r:[5,5],p:230,s:'KLANGYAKASET คามิโด้ ฟลอนิคามิด',bee:1},
- pym:{n:'ไพมีโทรซีน ฉลาม',q:'1 กก.',a:1000,u:'กรัม',c:'ไพมีโทรซีน อัตรานี้ของสูตร 50% WG',k:'IRAC',g:['9B'],r:[10,10],p:550,s:'KLANGYAKASET ไพมีโทรซีน ฉลาม 1 กก',bee:2,gap:1},
+ pym:{n:'ไพมีโทรซีน ฉลาม',q:'1 กก.',a:1000,u:'กรัม',c:'ไพมีโทรซีน อัตรานี้ของสูตร 50% WG',k:'IRAC',g:['9B'],r:[10,10],p:550,s:'KLANGYAKASET ไพมีโทรซีน ฉลาม 1 กก',bee:2,h:1,w:1},
  sul:{n:'กำมะถัน 80%',q:'1 กก.',a:1000,u:'กรัม',c:'กำมะถัน 80% WG',k:'FRAC',g:['M02'],r:[30,50],p:null,i:2167878568,bee:1,t:'อย่าพ่นตอนแดดจัด ห้ามผสมของที่เป็นด่างหรือน้ำมัน'},
- pro:{n:'โอไม้ท์ 30',q:'1 กก.',a:1000,u:'กรัม',c:'โพรพาร์ไกต์ 30% WP',k:'IRAC',g:['12C'],r:[30,30],p:550,i:3075500005,bee:0},
- rid:{n:'ริดอิท',q:'250 มล.',a:250,u:'มล.',c:'เมทอกซีฟีโนไซด์ + สไปนีโทแรม 30%+6% SC',k:'IRAC',g:['18','5'],r:[20,20],p:645,i:3157999304,bee:2},
+ pro:{n:'โอไม้ท์ 30',q:'1 กก.',a:1000,u:'กรัม',c:'โพรพาร์ไกต์ 30% WP',k:'IRAC',g:['12C'],r:[30,30],p:550,i:3075500005,bee:0,w:1},
+ kun:{n:'คุโนะอิชิ',q:'1 ขวด',a:null,u:'มล.',c:'ไซอีโนไพราเฟน 30% SC',k:'IRAC',g:['25A'],r:[4,4],p:1050,s:'คุโนะอิชิ ไซอีโนไพราเฟน 30% SC',bee:0,h:1},
+ fen:{n:'ออทุส',q:'1 ลิตร',a:1000,u:'มล.',c:'เฟนไพรอกซิเมต 5% SC',k:'IRAC',g:['21A'],r:[10,10],p:860,i:560722612,bee:1,h:1,w:1},
+ dan:{n:'ดานิซาราบะ',q:'500 มล.',a:500,u:'มล.',c:'ไซฟลูมีโทเฟน 20% SC',k:'IRAC',g:['25A'],r:[10,15],p:1139,s:'ดานิซาราบะ ไซฟลูมีโทเฟน 500',bee:2,h:1},
+ obe:{n:'โอเบรอน',q:'500 มล.',a:500,u:'มล.',c:'สไปโรมีซิเฟน 24% SC',k:'IRAC',g:['23'],r:null,p:1300,s:'โอเบรอน สไปโรมีซิเฟน 500',bee:2,h:1},
+ spi:{n:'สไปรอน',q:'500 มล.',a:500,u:'มล.',c:'สไปโรไดโคลเฟน 24% SC',k:'IRAC',g:['23'],r:null,p:559,s:'สไปรอน สไปโรไดโคลเฟน 24% 500',bee:2,h:1},
+ fbt:{n:'เฟนบูทาทินออกไซด์',q:'1 ขวด',a:null,u:'มล.',c:'เฟนบูทาทินออกไซด์ 55% SC',k:'IRAC',g:['12B'],r:null,p:null,s:'เฟนบูทาทินออกไซด์ 55% SC',bee:1,h:1,w:1,t:'พิษสูงถ้าหายใจเข้าไป ต้องใส่หน้ากากกรองสาร'},
+ rid:{n:'ริดอิท',q:'250 มล.',a:250,u:'มล.',c:'เมทอกซีฟีโนไซด์ + สไปนีโทแรม 30%+6% SC',k:'IRAC',g:['18','5'],r:[20,20],p:645,i:3157999304,bee:2,w:1},
  bt:{n:'บีที',q:'500 กรัม',a:500,u:'กรัม',c:'เชื้อบาซิลลัส ทูริงเยนซิส ชนิดผง',k:'IRAC',g:['11A'],r:[50,50],p:179,i:2680199879,bee:1}};
 const CAT={
  phy:{n:'ทอป',t:'ไฟทอปธอรา รากเน่า โคนเน่า ผลเน่า',d:['pm','dp','ad']},
  fus:{n:'ฟิวซาเรียม',t:'กิ่งแห้ง',d:['ad','tt','cap']},
  sap:{n:'เพลี้ย จั๊กจั่น',t:'เพลี้ยไก่แจ้ เพลี้ยจักจั่นฝอย',d:['flo','pym']},
- mite:{n:'ไรแดง',t:'ไรแดงแอฟริกัน',d:['sul','pro']},
+ mite:{n:'ไรแดง',t:'ไรแดงแอฟริกัน',d:['sul','pro','kun','fen','dan','obe','spi','fbt']},
  worm:{n:'หนอน',t:'หนอนเจาะผล',d:['rid','bt']}};
 const BEE=['','เบากับผึ้ง','พ่นก่อนดอกบานเท่านั้น'],PDATE='29 ธ.ค. 2569';
 const PESTS=[
@@ -363,13 +370,12 @@ const url=id=>{const o=DRUG[id];return!o?find(name(id)):site=='lz'&&o.i?`https:/
 const SITE=()=>site=='sp'?'Shopee':'Lazada',siteSeg=()=>`<div class="seg two2" role="group" aria-label="เว็บที่จะซื้อ"><button data-site="lz" aria-pressed="${site=='lz'}">Lazada</button><button data-site="sp" aria-pressed="${site=='sp'}">Shopee</button></div>`;
 const grp=id=>DRUG[id]?'กลุ่ม '+DRUG[id].g.join(' + '):'ปุ๋ย',price=id=>site=='lz'?DRUG[id]?.p??null:null;
 /* จำนวนที่ต้องซื้อ คิดจากอัตราต่ำสุดบนรายการ */
-const qty=id=>Math.max(1,Math.ceil(liters/20*DRUG[id].r[0]/DRUG[id].a));
+const qty=id=>{const o=DRUG[id];return o.r&&o.a?Math.max(1,Math.ceil(liters/20*o.r[0]/o.a)):1};
 const share=(a,b)=>DRUG[a].g.some(x=>x[0]!='M'&&DRUG[b].g.includes(x));
 const last=c=>rounds.findLast(x=>x.p[c])?.p[c];
 /* ตัวที่ใช้รอบก่อนกับโรคนี้ และตัวกลุ่มเดียวกัน ต้องพักหนึ่งรอบ */
 const rest=(id,c)=>{const u=last(c);return!u?'':u==id?'ใช้รอบก่อน รอบนี้พัก':share(id,u)?`กลุ่มเดียวกับ${name(u)}ที่ใช้รอบก่อน`:''};
 function locked(id,c){const w=rest(id,c);if(w)return w;
- if(DRUG[id].gap&&!CAT[c].d.some(x=>!DRUG[x].gap&&rest(x,c)))return'ใช้คั่นรอบเท่านั้น เปิดให้เลือกรอบถัดไป';
  const o=Object.entries(sel).find(([k,x])=>k!=c&&x!=id&&share(id,x));return o?`กลุ่มซ้ำกับ${name(o[1])}ที่เลือกอยู่`:''}
 /* กลุ่มนี้เพิ่งใช้รอบก่อนกับโรคอื่น: เตือน ไม่ล็อก เพราะบางโรคจะเหลือยาไม่พอสลับ */
 const near=(id,c)=>{const x=Object.entries(rounds.at(-1)?.p||{}).find(([k,u])=>k!=c&&(u==id||share(id,u)));return x?`กลุ่มนี้เพิ่งใช้รอบก่อนกับ${CAT[x[0]].n}`:''};
@@ -412,10 +418,10 @@ function drugs(){
  $('bloomwarn').hidden=!blooming;
  $('dlist').innerHTML=Object.entries(CAT).map(([c,x])=>`<section class="grp" id="d-${c}"><h2>${x.n} <span class="mute">${x.t}</span></h2>${x.d.map(id=>{
   const o=DRUG[id],on=sel[c]==id,w=on?'':locked(id,c),was=rounds.filter(r=>r.p[c]==id),p=price(id),n=qty(id);
-  return`<div class="row ${on?'on':''} ${w?'off':''}"><button class="pickb" data-pick="${c}:${id}" aria-pressed="${on}" ${w?'disabled':''}><i aria-hidden="true"></i><span class="nm"><b>${o.n} ${o.q}</b><span>${o.c}</span><span class="mute">${w||`${grp(id)} · ${o.r[0]==o.r[1]?o.r[0]:o.r.join('–')} ${o.u}/20 ลิตร${o.bee?' · '+BEE[o.bee]:''}`}</span>${!w&&near(id,c)?`<span class="was">${near(id,c)}</span>`:''}${o.t&&!w?`<span class="mute">${o.t}</span>`:''}${was.length?`<span class="was">เคยเลือก ${was.length} ครั้ง ล่าสุด ${th(was.at(-1).at)}</span>`:''}</span><span class="pr"><b>${p==null?'ไม่มีราคา':baht(p*n)}</b><span class="mute">× ${n}</span></span></button><a href="${url(id)}" target="_blank" rel="noopener" aria-label="เปิด ${o.n} ใน ${SITE()}">ร้าน</a></div>`}).join('')}</section>`).join('');
- const l=ids().map(id=>({id,n:qty(id)})),non=l.filter(x=>price(x.id)==null).length;
+  return`<div class="row ${on?'on':''} ${w?'off':''}"><button class="pickb" data-pick="${c}:${id}" aria-pressed="${on}" ${w?'disabled':''}><i aria-hidden="true"></i><span class="nm"><b>${o.n} ${o.q}</b><span>${o.c}</span><span class="mute">${w||`${grp(id)} · ${o.r?(o.r[0]==o.r[1]?o.r[0]:o.r.join('–'))+` ${o.u}/20 ลิตร`:'ไม่พบอัตราของทุเรียน ดูฉลาก'}${o.bee?' · '+BEE[o.bee]:''}`}</span>${!w&&near(id,c)?`<span class="was">${near(id,c)}</span>`:''}${o.t&&!w?`<span class="mute">${o.t}</span>`:''}${o.h||o.w?`<span class="tags">${o.h?'<i>ดื้อง่าย ห้ามใช้ติดกัน</i>':''}${o.w?'<i class="hz">ยาอันตราย (PAN)</i>':''}</span>`:''}${was.length?`<span class="was">เคยเลือก ${was.length} ครั้ง ล่าสุด ${th(was.at(-1).at)}</span>`:''}</span><span class="pr"><b>${p==null?'ไม่มีราคา':baht(p*n)}</b><span class="mute">${o.r&&o.a?'× '+n:'ดูจำนวนเอง'}</span></span></button><a href="${url(id)}" target="_blank" rel="noopener" aria-label="เปิด ${o.n} ใน ${SITE()}">ร้าน</a></div>`}).join('')}</section>`).join('');
+ const l=ids().map(id=>({id,n:qty(id)})),non=l.filter(x=>price(x.id)==null).length,one=l.some(x=>!(DRUG[x.id].r&&DRUG[x.id].a));
  $('bar').hidden=!l.length;
- $('sum').innerHTML=`<b>${l.length} ตัว ${total(l)?baht(total(l)):''}</b><span>${non?`ยังไม่รวม ${non} ตัวที่ไม่มีราคา`:'ยังไม่รวมค่าส่ง'}</span>`;
+ $('sum').innerHTML=`<b>${l.length} ตัว ${total(l)?baht(total(l)):''}</b><span>${non?`ยังไม่รวม ${non} ตัวที่ไม่มีราคา`:'ยังไม่รวมค่าส่ง'}${one?' บางตัวคิดแค่ 1 ขวด':''}</span>`;
  $('undo').hidden=!(rounds.length&&rounds.at(-1).at==iso(new Date()))}
 /* ทำเป็นชุด = ลงประวัติและใส่รายการซื้อในครั้งเดียว */
 function take(){const l=ids(),r=Date.now();if(!l.length)return;
