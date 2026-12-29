@@ -119,6 +119,9 @@ public class MainActivity extends Activity {
   final class Bridge {
     @JavascriptInterface public String version() { return updater.version(); }
     @JavascriptInterface public void update() { runOnUiThread(() -> updater.check(true)); }
+    /** The user's own Claude API key. Kept in this app's private storage and left out of backups (res/xml). */
+    @JavascriptInterface public String key() { return getSharedPreferences("ai", MODE_PRIVATE).getString("key", ""); }
+    @JavascriptInterface public void setKey(String k) { getSharedPreferences("ai", MODE_PRIVATE).edit().putString("key", k).commit(); }
     @JavascriptInterface public void copy(String t) {
       runOnUiThread(() -> getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("list", t)));
     }
